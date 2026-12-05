@@ -1,87 +1,127 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CodeSpark: Learn to Code</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CodeSpark | Learn to build</title>
+  <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
 <body>
-  <header>
-    <h1>CodeYourFuture</h1>
-    <nav>
-      <ul>
-        <li><a href="#courses">Courses</a></li>
-        <li><a href="#ai-tutor">AI Tutor</a></li>
-        <li><a href="#pricing">Pricing</a></li>
-        <li><a href="#gallery">Project Gallery</a></li>
-        <li id="auth-section">
-          <span id="user-info" style="display: none;">
-            Welcome, <span id="user-name"></span>! 
-            <button onclick="logout()" class="logout-btn">Logout</button>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="codecourse.html" aria-label="CodeSpark home">
+        <span class="brand-mark">C</span>
+        <span><strong>CodeSpark</strong><small>Learning Studio</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="#courses">Courses</a>
+        <a href="#ai-tutor">AI Tutor</a>
+        <a href="#gallery">Projects</a>
+        <span id="auth-section">
+          <span id="user-info" class="user-info" style="display: none;">
+            <span class="avatar" id="user-avatar">U</span>
+            <span id="user-name"></span>
+            <button onclick="logout()" class="logout-btn">Log out</button>
           </span>
-          <a href="login.html" id="login-link">Login</a>
-        </li>
-      </ul>
+          <a href="login.html" id="login-link" class="login-link">Sign in</a>
+        </span>
+      </div>
     </nav>
   </header>
 
-  <section id="hero">
-    <h3>Fun. Interactive. Personalized Coding.</h3>
-    <p>Pick your favorite course and start learning your way.</p>
-    <button onclick="startLearning()">Start Free</button>
-  </section>
-
-  <section id="courses">
-    <h2>Our Courses</h2>
-    <div class="course-list">
-      <div class="course" id="python">
-        <h3>🐍 Python</h3>
-        <p>Perfect for beginners. Logic, variables, and fun projects.</p>
-        <button onclick="window.location.href='python-course.html'" class="course-btn">Start Learning</button>
+  <main>
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <span class="eyebrow">LEARN BY BUILDING</span>
+        <h1>Turn curiosity into <em>working code.</em></h1>
+        <p>Clear lessons, hands-on projects, and an AI tutor that helps you understand the “why” behind every line.</p>
+        <div class="hero-actions">
+          <button class="primary-action" onclick="startLearning()">Explore courses <span>→</span></button>
+          <a class="text-action" href="#ai-tutor">Ask the tutor</a>
+        </div>
       </div>
-      <div class="course" id="java">
-        <h3>☕ Java</h3>
-        <p>Learn object-oriented programming with real-world examples.</p>
-        <button onclick="window.location.href='java-course.html'" class="course-btn">Start Learning</button>
+      <div class="hero-visual" aria-label="Coding lesson preview">
+        <div class="editor-window">
+          <div class="window-bar"><span></span><span></span><span></span><strong>hello.py</strong></div>
+          <div class="code-lines">
+            <span><b>1</b><code><i>name</i> = <q>"Explorer"</q></code></span>
+            <span><b>2</b><code></code></span>
+            <span><b>3</b><code><i>print</i>(<q>f"Hello, {name}!"</q>)</code></span>
+          </div>
+          <div class="terminal"><small>OUTPUT</small><strong>Hello, Explorer!</strong></div>
+        </div>
       </div>
-      <div class="course" id="scratch">
-        <h3>🎮 Scratch/Blocks</h3>
-        <p>Drag, drop, and build games with visual coding.</p>
-        <button onclick="window.location.href='scratch-course.html'" class="course-btn">Start Learning</button>
+    </section>
+
+    <section class="courses-section" id="courses">
+      <div class="section-heading">
+        <div><span class="eyebrow">COURSE TRACKS</span><h2>Choose your next skill</h2></div>
+        <p>Start from the basics and progress through guided, practical challenges.</p>
       </div>
-      <div class="course" id="html">
-        <h3>🌐 HTML</h3>
-        <p>Design your own websites from scratch.</p>
-        <button onclick="window.location.href='html-course.html'" class="course-btn">Start Learning</button>
+      <div class="course-list">
+        <article class="course course-python" id="python">
+          <div class="course-number">01</div>
+          <span class="course-language">PYTHON</span>
+          <h3>Python Fundamentals</h3>
+          <p>Learn logic, variables, loops, and functions through approachable projects.</p>
+          <a href="python-course.html" class="course-link">Start course <span>→</span></a>
+        </article>
+        <article class="course course-java" id="java">
+          <div class="course-number">02</div>
+          <span class="course-language">JAVA</span>
+          <h3>Java Development</h3>
+          <p>Build strong foundations in object-oriented design and application logic.</p>
+          <a href="java-course.html" class="course-link">Start course <span>→</span></a>
+        </article>
+        <article class="course course-html" id="html">
+          <div class="course-number">03</div>
+          <span class="course-language">WEB</span>
+          <h3>HTML & the Web</h3>
+          <p>Create accessible, structured pages and understand how websites work.</p>
+          <a href="html-course.html" class="course-link">Start course <span>→</span></a>
+        </article>
+        <article class="course course-scratch" id="scratch">
+          <div class="course-number">04</div>
+          <span class="course-language">BLOCKS</span>
+          <h3>Visual Programming</h3>
+          <p>Use colorful blocks to explore sequencing, loops, events, and games.</p>
+          <a href="scratch-course.html" class="course-link">Start course <span>→</span></a>
+        </article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="ai-tutor">
-    <h2>Ask the AI Tutor</h2>
-    <div id="chat-box">
-      <div id="chat-log"></div>
-      <input type="text" id="user-input" placeholder="Ask a coding question...">
-      <button onclick="sendMessage()">Send</button>
-    </div>
-  </section>
+    <section class="tutor-section" id="ai-tutor">
+      <div class="tutor-copy">
+        <span class="eyebrow">AI LEARNING PARTNER</span>
+        <h2>Questions are part of the process.</h2>
+        <p>Get clear explanations whenever a concept gets confusing.</p>
+      </div>
+      <div class="chat-card">
+        <div class="chat-header"><span class="tutor-status"></span><strong>CodeSpark Tutor</strong><small>Online</small></div>
+        <div id="chat-log" class="chat-log" aria-live="polite">
+          <div class="message ai-message"><div class="message-content"><strong>AI Tutor</strong><p>Hi! What would you like to learn or build today?</p></div></div>
+        </div>
+        <div class="chat-input">
+          <input type="text" id="user-input" placeholder="Ask a coding question..." aria-label="Ask a coding question">
+          <button type="button" onclick="sendMessage()" aria-label="Send message">Send</button>
+        </div>
+      </div>
+    </section>
 
-  <section id="pricing">
-    <h2>Pricing</h2>
-    <p><strong>Free:</strong> Full access to courses + AI tutor</p>
-    <p><strong>Pro (Coming Soon):</strong> 1-on-1 tutoring sessions with me</p>
-  </section>
-
-  <section id="gallery">
-    <h2>Final Project Gallery</h2>
-    <p>See what other students have built!</p>
-    <div id="project-gallery"></div>
-  </section>
+    <section class="gallery-section" id="gallery">
+      <div class="section-heading">
+        <div><span class="eyebrow">STUDENT WORK</span><h2>Built with CodeSpark</h2></div>
+        <p>A few ideas from learners turning skills into finished projects.</p>
+      </div>
+      <div id="project-gallery" class="project-gallery"></div>
+    </section>
+  </main>
 
   <footer>
-    <p>© 2025 CodeSpark. Created with ❤️</p>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">C</span><strong>CodeSpark</strong></a>
+    <p>Learn thoughtfully. Build confidently.</p>
   </footer>
 </body>
 </html>

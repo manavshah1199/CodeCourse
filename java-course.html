@@ -7,89 +7,102 @@
     <link rel="stylesheet" href="java-course-styles.css">
 </head>
 <body>
-    <header>
-        <nav>
-            <div class="nav-container">
-                <h1>☕ Java Course</h1>
-                <div class="nav-links">
-                    <a href="codecourse.html">← Back to CodeSpark</a>
-                    <span id="user-info" style="display: none;">
-                        Welcome, <span id="user-name"></span>! 
-                        <button onclick="logout()" class="logout-btn">Logout</button>
-                    </span>
-                </div>
+    <header class="topbar">
+        <nav class="nav-container" aria-label="Primary navigation">
+            <a class="brand" href="codecourse.html" aria-label="CodeSpark home">
+                <span class="brand-mark">C</span>
+                <span>
+                    <strong>CodeSpark</strong>
+                    <small>Learning Studio</small>
+                </span>
+            </a>
+            <div class="nav-links">
+                <a class="back-link" href="codecourse.html">
+                    <span aria-hidden="true">←</span> All courses
+                </a>
+                <span id="user-info" class="user-info" style="display: none;">
+                    Welcome, <span id="user-name"></span>
+                    <button onclick="logout()" class="logout-btn">Log out</button>
+                </span>
             </div>
         </nav>
     </header>
 
     <main>
+        <div class="course-hero">
+            <div>
+                <span class="eyebrow">JAVA DEVELOPMENT</span>
+                <h1>Build with Java</h1>
+                <p>Master the fundamentals through practical lessons and focused coding challenges.</p>
+            </div>
+            <div class="course-meta" aria-label="Course information">
+                <span><strong>15</strong> lessons</span>
+                <span><strong>Beginner</strong> friendly</span>
+            </div>
+        </div>
+
         <div class="course-container">
-            <!-- Progress Section -->
-            <div class="progress-section">
-                <h2>Your Progress</h2>
-                <div class="progress-bar">
-                    <div class="progress-fill" id="progress-fill"></div>
-                </div>
-                <p id="progress-text">0% Complete</p>
-            </div>
-
-            <!-- Lesson Navigation -->
-            <div class="lesson-nav">
-                <h3>Lessons</h3>
-                <div class="lesson-list" id="lesson-list">
-                    <!-- Lessons will be loaded here -->
-                </div>
-            </div>
-
-            <!-- Current Lesson -->
-            <div class="lesson-content" id="lesson-content">
-                <div class="welcome-screen" id="welcome-screen">
-                    <h2>☕ Welcome to Java!</h2>
-                    <p>Learn object-oriented programming with Java - the language powering Android apps and enterprise software!</p>
-                    <div class="features">
-                        <div class="feature">
-                            <span class="feature-icon">🏗️</span>
-                            <h4>Object-Oriented</h4>
-                            <p>Build reusable classes and objects</p>
-                        </div>
-                        <div class="feature">
-                            <span class="feature-icon">📱</span>
-                            <h4>Android Development</h4>
-                            <p>Create mobile apps for Android</p>
-                        </div>
-                        <div class="feature">
-                            <span class="feature-icon">⚡</span>
-                            <h4>High Performance</h4>
-                            <p>Fast and reliable enterprise software</p>
+            <aside class="lesson-nav">
+                <div class="progress-section">
+                    <div class="progress-heading">
+                        <div>
+                            <span>Course progress</span>
+                            <strong id="progress-text">0% Complete</strong>
                         </div>
                     </div>
-                    <button class="start-btn" onclick="startCourse()">Start Coding! 🚀</button>
-                </div>
-            </div>
-
-            <!-- Code Editor -->
-            <div class="code-section" id="code-section" style="display: none;">
-                <h3>Write Your Java Code!</h3>
-                <div class="code-editor">
-                    <textarea id="code-input" placeholder="Write your Java code here..."></textarea>
-                    <div class="code-controls">
-                        <button onclick="runCode()" class="run-btn">▶️ Run Code</button>
-                        <button onclick="resetCode()" class="reset-btn">🔄 Reset</button>
+                    <div class="progress-bar" role="progressbar" aria-label="Course progress">
+                        <div class="progress-fill" id="progress-fill"></div>
                     </div>
                 </div>
-                <div class="output-section">
-                    <h4>Output:</h4>
-                    <div id="code-output" class="code-output"></div>
-                </div>
-            </div>
 
-            <!-- Exercise Section -->
-            <div class="exercise-section" id="exercise-section" style="display: none;">
-                <h3>Practice Exercise</h3>
-                <div id="exercise-content"></div>
-                <button onclick="checkAnswer()" class="check-btn">Check Answer</button>
-                <button onclick="showHint()" class="hint-btn">💡 Get Hint</button>
-            </div>
+                <div class="lesson-list-heading">
+                    <h2>Curriculum</h2>
+                    <span>15 lessons</span>
+                </div>
+                <div class="lesson-list" id="lesson-list"></div>
+            </aside>
+
+            <section class="learning-panel">
+                <div class="lesson-content" id="lesson-content">
+                    <div class="welcome-screen" id="welcome-screen">
+                        <span class="welcome-badge">JAVA FUNDAMENTALS</span>
+                        <h2>Write code that lasts.</h2>
+                        <p>Learn the language behind Android apps, powerful back-end systems, and everyday tools.</p>
+                        <div class="features">
+                            <div class="feature">
+                                <span class="feature-icon">01</span>
+                                <h3>Think in objects</h3>
+                                <p>Design reusable classes and model real-world ideas.</p>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">02</span>
+                                <h3>Practice by doing</h3>
+                                <p>Turn each concept into a small working program.</p>
+                            </div>
+                            <div class="feature">
+                                <span class="feature-icon">03</span>
+                                <h3>Build confidence</h3>
+                                <p>Progress from variables to complete applications.</p>
+                            </div>
+                        </div>
+                        <button class="start-btn" onclick="startCourse()">Start lesson one <span>→</span></button>
+                    </div>
+                </div>
+
+                <div class="exercise-section" id="exercise-section" style="display: none;">
+                    <div class="exercise-heading">
+                        <div>
+                            <span class="exercise-kicker">PRACTICE</span>
+                            <h2>Apply what you learned</h2>
+                        </div>
+                    </div>
+                    <div id="exercise-content"></div>
+                    <div class="exercise-actions">
+                        <button onclick="checkAnswer()" class="check-btn">Check answer</button>
+                        <button onclick="showHint()" class="hint-btn">Need a hint</button>
+                    </div>
+                </div>
+            </section>
         </div>
     </main>
 

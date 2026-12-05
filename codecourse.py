@@ -1,11 +1,11 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, send_from_directory
 from flask_cors import CORS
 import datetime
 import hashlib
 import random
 import secrets
 
-app = Flask(__name__)
+app = Flask(__name__, static_folder='.', static_url_path='')
 CORS(app)
 
 # Simple in-memory storage for users (in production, use a database)
@@ -90,11 +90,11 @@ def signup():
             }
         }
         
-        print(f"✅ New user registered: {email}")
+        print(f"New user registered: {email}")
         return jsonify({'message': 'Account created successfully!'}), 201
         
     except Exception as e:
-        print(f"❌ Signup error: {e}")
+        print(f"Signup error: {e}")
         return jsonify({'message': 'Server error. Please try again.'}), 500
 
 @app.route('/login', methods=['POST'])
@@ -131,7 +131,7 @@ def login():
             'progress': users[email]['progress']
         }
         
-        print(f"✅ User logged in: {email}")
+        print(f"User logged in: {email}")
         return jsonify({
             'message': 'Login successful!',
             'user': user_data,
@@ -139,7 +139,7 @@ def login():
         }), 200
         
     except Exception as e:
-        print(f"❌ Login error: {e}")
+        print(f"Login error: {e}")
         return jsonify({'message': 'Server error. Please try again.'}), 500
 
 @app.route('/forgot-password', methods=['POST'])
@@ -159,11 +159,11 @@ def forgot_password():
         
         # In a real application, you would send an email here
         # For demo purposes, we'll just return success
-        print(f"📧 Password reset requested for: {email}")
+        print(f"Password reset requested for: {email}")
         return jsonify({'message': 'If an account exists with this email, a reset link has been sent.'}), 200
         
     except Exception as e:
-        print(f"❌ Forgot password error: {e}")
+        print(f"Forgot password error: {e}")
         return jsonify({'message': 'Server error. Please try again.'}), 500
 
 @app.route('/logout', methods=['POST'])
@@ -176,12 +176,12 @@ def logout():
         
         if token in tokens:
             del tokens[token]
-            print(f"✅ User logged out")
+            print("User logged out")
         
         return jsonify({'message': 'Logged out successfully'}), 200
         
     except Exception as e:
-        print(f"❌ Logout error: {e}")
+        print(f"Logout error: {e}")
         return jsonify({'message': 'Server error. Please try again.'}), 500
 
 @app.route('/ai-tutor', methods=['POST'])
@@ -195,7 +195,7 @@ def handle_ai_tutor():
         if not user_input:
             return jsonify({'reply': 'Please enter a message so I can help you! 😊'}), 400
 
-        print(f"🤖 Processing: {user_input}")
+        print(f"Processing tutor input: {user_input}")
 
         lowered = user_input.lower()
         reply = None
@@ -207,17 +207,23 @@ def handle_ai_tutor():
         if reply is None:
             reply = random.choice(DEFAULT_TUTOR_RESPONSES)
 
-        print(f"✅ Tutor response: {reply}")
+        print(f"Tutor response: {reply}")
         return jsonify({'reply': reply})
 
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"Tutor error: {e}")
         return jsonify({'reply': f'Sorry! Something went wrong. 😅 Error: {str(e)}'}), 500
 
 @app.route('/')
 def home():
-    return "CodeSpark AI Tutor Backend is running!"
+    return send_from_directory(app.static_folder, 'codecourse.html')
+
+@app.route('/<path:filename>')
+def serve_page(filename):
+    if filename.endswith(('.html', '.css', '.js')):
+        return send_from_directory(app.static_folder, filename)
+    return jsonify({'message': 'Not found'}), 404
 
 if __name__ == '__main__':
-    print("🚀 Starting CodeSpark AI Tutor Backend...")
+    print("Starting CodeSpark AI Tutor Backend...")
     app.run(host='0.0.0.0', port=5000, debug=True)

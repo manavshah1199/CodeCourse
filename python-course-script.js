@@ -1312,16 +1312,25 @@ function checkAnswer() {
     
     // Simple answer checking
     if (userCode.includes(solution.split('\n')[0]) || userCode.includes('print(')) {
-        alert('🎉 Great job! Your answer looks correct!');
+        showPythonMessage('Great job! Your answer looks correct.', 'success');
         completeLesson();
     } else {
-        alert('🤔 Not quite right. Try again or get a hint!');
+        showPythonMessage('Not quite right. Try again or get a hint.', 'error');
     }
 }
 
 // Show hint
 function showHint() {
-    alert(`💡 Hint: ${currentExercise.hint}`);
+    showPythonMessage(`Hint: ${currentExercise.hint}`, 'hint');
+}
+
+function showPythonMessage(message, type) {
+    const messageDiv = document.createElement('div');
+    messageDiv.className = `message ${type}`;
+    messageDiv.textContent = message;
+    messageDiv.style.cssText = 'position:fixed;top:94px;left:50%;z-index:2000;transform:translateX(-50%);min-width:280px;border:1px solid #dde3de;border-radius:10px;padding:13px 18px;background:white;font-size:14px;font-weight:700;text-align:center;box-shadow:0 16px 40px rgba(31,54,40,.16)';
+    document.body.appendChild(messageDiv);
+    setTimeout(() => messageDiv.remove(), 3000);
 }
 
 // Complete current lesson

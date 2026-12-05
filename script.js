@@ -8,11 +8,17 @@ function checkAuthStatus() {
     const user = localStorage.getItem('user');
     
     if (token && user) {
-        // User is logged in
-        const userData = JSON.parse(user);
-        document.getElementById('user-name').textContent = userData.name;
-        document.getElementById('user-info').style.display = 'inline';
-        document.getElementById('login-link').style.display = 'none';
+        try {
+            const userData = JSON.parse(user);
+            document.getElementById('user-name').textContent = userData.name || 'Learner';
+            document.getElementById('user-avatar').textContent = (userData.name || 'U').charAt(0).toUpperCase();
+            document.getElementById('user-info').style.display = 'flex';
+            document.getElementById('login-link').style.display = 'none';
+        } catch {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            checkAuthStatus();
+        }
     } else {
         // User is not logged in
         document.getElementById('user-info').style.display = 'none';
@@ -87,7 +93,26 @@ document.addEventListener('DOMContentLoaded', function() {
   loadProjectGallery();
   setupCourseInteractions();
   setupChatFunctionality();
+  setupMenu();
 });
+
+function setupMenu() {
+  const toggle = document.getElementById('menu-toggle');
+  const menu = document.getElementById('nav-menu');
+  if (!toggle || !menu) return;
+
+  toggle.addEventListener('click', () => {
+    const isOpen = menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
+
+  menu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
 
 // Load project gallery
 function loadProjectGallery() {
@@ -123,23 +148,18 @@ function setupCourseInteractions() {
 
 // Start learning function
 function startLearning() {
-  alert('Welcome to CodeSpark! 🎉\n\nChoose a course to begin your coding journey.');
   document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
 }
 
 // Start specific course
 function startCourse(courseId) {
-  const courseNames = {
-    python: 'Python',
-    java: 'Java',
-    scratch: 'Scratch/Blocks',
-    html: 'HTML'
+  const coursePages = {
+    python: 'python-course.html',
+    java: 'java-course.html',
+    scratch: 'scratch-course.html',
+    html: 'html-course.html'
   };
-  
-  const courseName = courseNames[courseId] || 'Programming';
-  
-  alert(`Starting ${courseName} course! 🚀\n\nThis feature is coming soon. For now, try the AI Tutor below!`);
-  document.getElementById('ai-tutor').scrollIntoView({ behavior: 'smooth' });
+  if (coursePages[courseId]) window.location.href = coursePages[courseId];
 }
 
 // Setup chat functionality
@@ -196,12 +216,14 @@ function addMessageToChat(sender, message) {
   
   const messageDiv = document.createElement('div');
   messageDiv.className = `message ${sender}-message`;
-  messageDiv.innerHTML = `
-    <div class="message-content">
-      <strong>${sender === 'user' ? 'You' : 'AI Tutor'}:</strong>
-      <p>${message}</p>
-    </div>
-  `;
+  const content = document.createElement('div');
+  content.className = 'message-content';
+  const label = document.createElement('strong');
+  label.textContent = sender === 'user' ? 'You' : 'AI Tutor';
+  const text = document.createElement('p');
+  text.textContent = message;
+  content.append(label, text);
+  messageDiv.appendChild(content);
   
   chatLog.appendChild(messageDiv);
   chatLog.scrollTop = chatLog.scrollHeight;

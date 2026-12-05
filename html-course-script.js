@@ -642,12 +642,12 @@ function loadLesson(lessonIndex) {
         document.getElementById('exercise-section').style.display = 'none';
     }
     
-    // Show block editor for coding lessons
+    // Show web workspace for coding lessons
     if (lessonIndex > 0) {
-        document.getElementById('block-section').style.display = 'block';
+        document.getElementById('web-workspace').style.display = 'block';
         setupCodeEditor();
     } else {
-        document.getElementById('block-section').style.display = 'none';
+        document.getElementById('web-workspace').style.display = 'none';
     }
 }
 
@@ -667,7 +667,7 @@ function loadExercise(exercise) {
 
 function setupCodeEditor() {
     const codeInput = document.getElementById('code-input');
-    const previewPanel = document.getElementById('preview-panel');
+    const previewPanel = document.getElementById('preview-frame');
     
     if (codeInput) {
         codeInput.addEventListener('input', function() {
@@ -680,10 +680,24 @@ function setupCodeEditor() {
 }
 
 function updatePreview(htmlCode) {
-    const previewPanel = document.getElementById('preview-panel');
+    const previewPanel = document.getElementById('preview-frame');
+    if (typeof htmlCode !== 'string') {
+        htmlCode = document.getElementById('html-input')?.value
+            || document.getElementById('code-input')?.value
+            || '';
+    }
     if (previewPanel) {
         previewPanel.innerHTML = htmlCode;
     }
+}
+
+function resetCode() {
+    const lesson = htmlLessons[currentLesson];
+    const codeInput = document.getElementById('code-input');
+    const htmlInput = document.getElementById('html-input');
+    if (lesson.exercise && codeInput) codeInput.value = lesson.exercise.starterCode;
+    if (lesson.exercise && htmlInput) htmlInput.value = lesson.exercise.starterCode;
+    updatePreview();
 }
 
 function checkAnswer() {

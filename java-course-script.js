@@ -718,13 +718,7 @@ function loadLesson(lessonIndex) {
         document.getElementById('exercise-section').style.display = 'none';
     }
     
-    // Show code editor for coding lessons
-    if (lessonIndex > 0) {
-        document.getElementById('block-section').style.display = 'block';
-        setupCodeEditor();
-    } else {
-        document.getElementById('block-section').style.display = 'none';
-    }
+    setupCodeEditor();
 }
 
 function loadExercise(exercise) {
@@ -735,6 +729,10 @@ function loadExercise(exercise) {
         <h4>${exercise.question}</h4>
         <div class="code-editor">
             <textarea id="code-input" placeholder="Write your Java code here...">${exercise.starterCode}</textarea>
+        </div>
+        <div class="exercise-actions code-actions">
+            <button onclick="runCode()" class="run-btn">Run code</button>
+            <button onclick="resetCode()" class="reset-btn">Reset</button>
         </div>
     `;
     
@@ -779,6 +777,15 @@ function runCode() {
     const codeInput = document.getElementById('code-input');
     if (codeInput) {
         simulateJavaExecution(codeInput.value);
+        showMessage('Code checked locally', 'hint');
+    }
+}
+
+function resetCode() {
+    const lesson = javaLessons[currentLesson];
+    const codeInput = document.getElementById('code-input');
+    if (lesson.exercise && codeInput) {
+        codeInput.value = lesson.exercise.starterCode;
     }
 }
 
