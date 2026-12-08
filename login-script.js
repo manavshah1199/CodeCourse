@@ -1,5 +1,5 @@
 const API_BASE = window.location.origin.startsWith('http')
-    ? `${window.location.protocol}//${window.location.hostname}:5000`
+    ? window.location.origin
     : 'http://localhost:5000';
 
 // Form switching functionality

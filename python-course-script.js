@@ -1,3 +1,7 @@
+const API_BASE = window.location.origin.startsWith('http')
+    ? window.location.origin
+    : 'http://localhost:5000';
+
 // Python Course Data
 let pythonLessons = [
     {
@@ -1154,7 +1158,7 @@ function logout() {
     const token = localStorage.getItem('token');
     
     if (token) {
-        fetch('http://localhost:5000/logout', {
+        fetch(`${API_BASE}/logout`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ token })
@@ -1441,7 +1445,7 @@ function sendAIMessage() {
     sendButton.textContent = 'Sending...';
     
     // Send to AI backend
-    fetch('http://localhost:5000/ai-tutor', {
+    fetch(`${API_BASE}/ai-tutor`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json'
