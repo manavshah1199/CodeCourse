@@ -62,28 +62,28 @@ const projects = [
     description: "Classic snake game built with Python and Pygame",
     author: "Alex Chen",
     language: "Python",
-    image: "🐍"
+    image: ""
   },
   {
     title: "Weather App",
     description: "Real-time weather application with beautiful UI",
     author: "Sarah Kim",
     language: "JavaScript",
-    image: "🌤️"
+    image: ""
   },
   {
     title: "Calculator",
     description: "Advanced calculator with scientific functions",
     author: "Mike Johnson",
     language: "Java",
-    image: "🧮"
+    image: ""
   },
   {
     title: "Portfolio Website",
     description: "Responsive personal portfolio with animations",
     author: "Emma Davis",
     language: "HTML/CSS",
-    image: "💼"
+    image: ""
   }
 ];
 
@@ -193,7 +193,7 @@ function sendMessage() {
   addMessageToChat('user', message);
   userInput.value = '';
 
-  // 🔁 Fetch real-time AI response from Autogen Python backend
+  //  Fetch real-time AI response from Autogen Python backend
   fetch(`${API_BASE}/ai-tutor`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

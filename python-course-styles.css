@@ -151,7 +151,7 @@ main {
 }
 
 .lesson-item.completed::after {
-    content: "✅";
+    content: "";
     margin-left: 0.5rem;
 }
 

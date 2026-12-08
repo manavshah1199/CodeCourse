@@ -9,16 +9,16 @@ let scratchLessons = [
         id: 1,
         title: "Welcome to Scratch!",
         content: `
-            <h3>🎮 Welcome to Visual Programming!</h3>
+            <h3> Welcome to Visual Programming!</h3>
             <p>Scratch is a visual programming language that makes coding fun and easy. Instead of typing code, you'll drag and drop colorful blocks to create programs!</p>
             
             <div class="code-example">
                 <strong>What you'll learn:</strong>
                 <ul>
-                    <li>🧩 Drag and drop blocks to build scripts</li>
-                    <li>🎯 Control sprites (characters) on the stage</li>
-                    <li>🎨 Create animations and games</li>
-                    <li>🔊 Add sounds and effects</li>
+                    <li> Drag and drop blocks to build scripts</li>
+                    <li> Control sprites (characters) on the stage</li>
+                    <li> Create animations and games</li>
+                    <li> Add sounds and effects</li>
                 </ul>
             </div>
             
@@ -30,7 +30,7 @@ let scratchLessons = [
         id: 2,
         title: "Moving Your Sprite",
         content: `
-            <h3>🚀 Lesson 1: Making Things Move</h3>
+            <h3> Lesson 1: Making Things Move</h3>
             <p>In Scratch, we control characters called "sprites" using blocks. Let's start by making our cat sprite move!</p>
             
             <div class="code-example">
@@ -55,7 +55,7 @@ let scratchLessons = [
         id: 3,
         title: "Control Blocks",
         content: `
-            <h3>🎛️ Lesson 2: Controlling Your Program</h3>
+            <h3> Lesson 2: Controlling Your Program</h3>
             <p>Control blocks tell your program when and how many times to run. They're like the conductor of an orchestra!</p>
             
             <div class="code-example">
@@ -80,7 +80,7 @@ let scratchLessons = [
         id: 4,
         title: "Looks and Effects",
         content: `
-            <h3>🎨 Lesson 3: Making It Look Good</h3>
+            <h3> Lesson 3: Making It Look Good</h3>
             <p>Looks blocks control how your sprite appears on the stage. You can make it talk, change colors, and more!</p>
             
             <div class="code-example">
@@ -104,7 +104,7 @@ let scratchLessons = [
         id: 5,
         title: "Adding Sound",
         content: `
-            <h3>🔊 Lesson 4: Sound Effects</h3>
+            <h3> Lesson 4: Sound Effects</h3>
             <p>Sound blocks add audio to your projects. Make your sprite meow, play music, or add sound effects!</p>
             
             <div class="code-example">
@@ -127,7 +127,7 @@ let scratchLessons = [
         id: 6,
         title: "Building a Simple Game",
         content: `
-            <h3>🎮 Lesson 5: Your First Game!</h3>
+            <h3> Lesson 5: Your First Game!</h3>
             <p>Now let's combine everything to create a simple game! We'll make the cat move around and make sounds.</p>
             
             <div class="code-example">
@@ -154,7 +154,7 @@ let scratchLessons = [
         id: 7,
         title: "Advanced Motion",
         content: `
-            <h3>🔄 Lesson 6: Advanced Movement</h3>
+            <h3> Lesson 6: Advanced Movement</h3>
             <p>Let's learn more advanced motion techniques to make your sprite move in interesting ways!</p>
             
             <div class="code-example">
@@ -179,7 +179,7 @@ let scratchLessons = [
         id: 8,
         title: "Project: Dancing Cat",
         content: `
-            <h3>💃 Final Project: Dancing Cat Animation</h3>
+            <h3> Final Project: Dancing Cat Animation</h3>
             <p>Let's create a fun dancing animation using all the skills you've learned!</p>
             
             <div class="code-example">
@@ -236,7 +236,7 @@ function normalizeScratchLessons() {
             id: n,
             title: `Scratch Studio ${n}`,
             content: `
-                <h3>🧩 Scratch Studio ${n}</h3>
+                <h3> Scratch Studio ${n}</h3>
                 <p>Combine motion, looks, sound, and control blocks to create an interactive animation.</p>
             `,
             exercise: null
@@ -302,12 +302,53 @@ function loadLesson(lessonIndex) {
     // Load lesson content
     const lessonContent = document.getElementById('lesson-content');
     lessonContent.innerHTML = lesson.content;
+    renderScratchLessonVideos(lessonContent, lessonIndex);
     
     // Show exercise if available
     if (lesson.exercise) {
         loadExercise(lesson.exercise);
     } else {
         document.getElementById('exercise-section').style.display = 'none';
+    }
+
+    function renderScratchLessonVideos(container, lessonIndex) {
+        const videoSets = [
+            [{ id: 'zOa5o9Yq_ZU', title: 'Scratch Basics: A Beginner Guide' }, { id: 'VgGTF3cI2Kg', title: 'Learn Scratch in One Hour' }],
+            [{ id: 'VIpmkeqJhmQ', title: 'Scratch: Make Your First Moving and Drawing Program' }],
+            [{ id: 'Y34u4wVKC1c', title: 'Mastering Loops in Scratch 3.0' }, { id: 'VgGTF3cI2Kg', title: 'Scratch Loops and Events' }],
+            [{ id: 'MhbEnEizazc', title: 'Scratch Dance Party: Costumes' }, { id: 'Ngy_J4Fn2oI', title: 'Best Way to Animate in Scratch' }],
+            [{ id: 'VgGTF3cI2Kg', title: 'Learn Scratch: Adding and Using Sound Blocks' }],
+            [{ id: 'x14G4DCk4nY', title: 'Make a Flappy Bird Game in Scratch' }, { id: 'CAccFtzGF_g', title: 'Beetle Game for Beginners' }],
+            [{ id: 'QD05shAp740', title: 'Scratch Pen Blocks and Repeating Shapes' }, { id: 'LnfSGllJI5I', title: 'Drawing Polygons with Repeat' }],
+            [{ id: 'ZMoRwvKn4BY', title: 'Scratch Dancing Cat Tutorial' }],
+            [{ id: 'waOP4H7A1aQ', title: 'The Simplest Way to Learn Scratch' }, { id: 'PWjzE513xd0', title: 'Draw Patterns Like a Pro' }],
+            [{ id: 'VgGTF3cI2Kg', title: 'Scratch Full Course' }],
+            [{ id: 'waOP4H7A1aQ', title: 'Scratch Studio Practice' }],
+            [{ id: 'PWjzE513xd0', title: 'Scratch Pattern Practice' }],
+            [{ id: 'waOP4H7A1aQ', title: 'Scratch Studio Practice' }],
+            [{ id: 'PWjzE513xd0', title: 'Scratch Pattern Practice' }],
+            [{ id: 'VgGTF3cI2Kg', title: 'Scratch Full Course Review' }]
+        ];
+        const videos = videoSets[lessonIndex] || [];
+        if (!container || videos.length === 0) return;
+
+        const section = document.createElement('section');
+        section.className = 'lesson-video-section';
+        section.innerHTML = '<div class="lesson-video-heading"><span>WATCH & LEARN</span><h3>Video lesson</h3></div>';
+        videos.forEach(video => {
+            const frame = document.createElement('iframe');
+            frame.src = `https://www.youtube-nocookie.com/embed/${video.id}?rel=0`;
+            frame.title = video.title;
+            frame.loading = 'lazy';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allowFullscreen = true;
+            const card = document.createElement('div');
+            card.className = 'lesson-video-card';
+            card.innerHTML = `<strong>${video.title}</strong>`;
+            card.insertBefore(frame, card.firstChild);
+            section.appendChild(card);
+        });
+        container.appendChild(section);
     }
     
     // Update progress
@@ -543,21 +584,21 @@ function checkAnswer() {
     const hasRequiredBlocks = correctBlocks.every(block => userBlocks.includes(block));
     
     if (hasRequiredBlocks) {
-        showMessage('✅ Great job! You completed the exercise!', 'success');
+        showMessage(' Great job! You completed the exercise!', 'success');
         if (!completedLessons.includes(scratchLessons[currentLesson].id)) {
             completedLessons.push(scratchLessons[currentLesson].id);
             updateProgress();
             loadLessons();
         }
     } else {
-        showMessage('❌ Try again! Make sure you have all the required blocks.', 'error');
+        showMessage(' Try again! Make sure you have all the required blocks.', 'error');
     }
 }
 
 function showHint() {
     const currentExercise = scratchLessons[currentLesson].exercise;
     if (currentExercise) {
-        showMessage(`💡 Hint: ${currentExercise.hint}`, 'hint');
+        showMessage(` Hint: ${currentExercise.hint}`, 'hint');
     }
 }
 
@@ -647,9 +688,9 @@ function addAIMessage(message, sender) {
 
 function generateAIResponse(userMessage) {
     const responses = {
-        'hello': 'Hi there! 👋 I\'m your Scratch/Blocks AI Tutor! How can I help you with visual programming today?',
+        'hello': 'Hi there!  I\'m your Scratch/Blocks AI Tutor! How can I help you with visual programming today?',
         'help': 'I can help you with:\n• Understanding different block types\n• Building scripts and programs\n• Creating games and animations\n• Troubleshooting your code\n\nWhat would you like to learn about?',
-        'blocks': 'Scratch blocks are organized by color:\n• 🔵 Blue = Motion blocks (move, turn)\n• 🟡 Yellow = Control blocks (repeat, wait)\n• 🔴 Purple = Looks blocks (say, change color)\n• 🟢 Green = Sound blocks (play sound)\n\nTry dragging some blocks to the script area!',
+        'blocks': 'Scratch blocks are organized by color:\n•  Blue = Motion blocks (move, turn)\n•  Yellow = Control blocks (repeat, wait)\n•  Purple = Looks blocks (say, change color)\n•  Green = Sound blocks (play sound)\n\nTry dragging some blocks to the script area!',
         'move': 'Motion blocks control how your sprite moves:\n• "move 10 steps" - moves forward\n• "turn 15 degrees" - rotates\n• "go to x: 0 y: 0" - jumps to position\n\nTry combining move and turn blocks!',
         'control': 'Control blocks manage program flow:\n• "when flag clicked" - starts the program\n• "repeat 10" - loops actions\n• "wait 1 seconds" - pauses\n\nControl blocks are like the conductor of your program!',
         'game': 'To create a game in Scratch:\n1. Start with "when flag clicked"\n2. Add "repeat" for game loop\n3. Include motion blocks for movement\n4. Add looks blocks for effects\n5. Include sound blocks for audio\n\nTry building the dancing cat project!'
@@ -663,7 +704,7 @@ function generateAIResponse(userMessage) {
         }
     }
     
-    return 'That\'s a great question! 🤔 I\'m here to help you learn Scratch/Blocks programming. Try asking about blocks, motion, control, or how to create games!';
+    return 'That\'s a great question!  I\'m here to help you learn Scratch/Blocks programming. Try asking about blocks, motion, control, or how to create games!';
 }
 
 function checkAuthStatus() {

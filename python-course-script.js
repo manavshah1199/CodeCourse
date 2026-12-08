@@ -2,9 +2,9 @@
 let pythonLessons = [
     {
         id: 1,
-        title: "Hello World! 👋",
+        title: "Hello World! ",
         content: `
-            <h3>Your First Python Program! 🐍</h3>
+            <h3>Your First Python Program! </h3>
             <p>Let's start with the classic "Hello World" program. In Python, we use <span class="highlight">print()</span> to display text on the screen.</p>
             
             <div class="code-example">
@@ -29,9 +29,9 @@ print("Hello, World!")
     },
     {
         id: 2,
-        title: "Variables 📦",
+        title: "Variables ",
         content: `
-            <h3>Storing Information with Variables 📦</h3>
+            <h3>Storing Information with Variables </h3>
             <p>Variables are like boxes that store information. You can put different types of data in them!</p>
             
             <div class="code-example">
@@ -57,9 +57,9 @@ print("I am", age, "years old")
     },
     {
         id: 3,
-        title: "Math Operations ➕",
+        title: "Math Operations ",
         content: `
-            <h3>Doing Math with Python ➕</h3>
+            <h3>Doing Math with Python </h3>
             <p>Python can do all kinds of math! Here are the basic operations:</p>
             
             <div class="code-example">
@@ -91,9 +91,9 @@ print("Power:", a ** b)        # 1000
     },
     {
         id: 4,
-        title: "Input from User ⌨️",
+        title: "Input from User ",
         content: `
-            <h3>Getting Input from Users ⌨️</h3>
+            <h3>Getting Input from Users </h3>
             <p>Use <span class="highlight">input()</span> to ask users for information!</p>
             
             <div class="code-example">
@@ -121,9 +121,9 @@ print("Next year you'll be", age + 1)
     },
     {
         id: 5,
-        title: "If Statements 🤔",
+        title: "If Statements ",
         content: `
-            <h3>Making Decisions with If Statements 🤔</h3>
+            <h3>Making Decisions with If Statements </h3>
             <p>Use <span class="highlight">if</span> to make your program do different things based on conditions!</p>
             
             <div class="code-example">
@@ -163,9 +163,9 @@ else:
     },
     {
         id: 6,
-        title: "Loops 🔄",
+        title: "Loops ",
         content: `
-            <h3>Repeating Code with Loops 🔄</h3>
+            <h3>Repeating Code with Loops </h3>
             <p>Loops let you repeat code multiple times without writing it over and over!</p>
             
             <div class="code-example">
@@ -196,9 +196,9 @@ while count < 3:
     },
     {
         id: 7,
-        title: "Lists 📋",
+        title: "Lists ",
         content: `
-            <h3>Storing Multiple Items with Lists 📋</h3>
+            <h3>Storing Multiple Items with Lists </h3>
             <p>Lists are like containers that can hold multiple items!</p>
             
             <div class="code-example">
@@ -235,9 +235,9 @@ for fruit in fruits:
     },
     {
         id: 8,
-        title: "Functions 🛠️",
+        title: "Functions ",
         content: `
-            <h3>Creating Your Own Functions 🛠️</h3>
+            <h3>Creating Your Own Functions </h3>
             <p>Functions are like mini-programs that you can reuse!</p>
             
             <div class="code-example">
@@ -273,9 +273,9 @@ print("5 + 3 =", result)
     },
     {
         id: 9,
-        title: "Strings 🔤",
+        title: "Strings ",
         content: `
-            <h3>Working with Text (Strings) 🔤</h3>
+            <h3>Working with Text (Strings) </h3>
             <p>Strings are text data. Python has many ways to work with them!</p>
             
             <div class="code-example">
@@ -315,9 +315,9 @@ print(result)
     },
     {
         id: 10,
-        title: "Dictionaries 📚",
+        title: "Dictionaries ",
         content: `
-            <h3>Key-Value Pairs with Dictionaries 📚</h3>
+            <h3>Key-Value Pairs with Dictionaries </h3>
             <p>Dictionaries store data as key-value pairs, like a real dictionary!</p>
             
             <div class="code-example">
@@ -357,9 +357,9 @@ for key, value in person.items():
     },
     {
         id: 11,
-        title: "Try-Except 🛡️",
+        title: "Try-Except ",
         content: `
-            <h3>Handling Errors with Try-Except 🛡️</h3>
+            <h3>Handling Errors with Try-Except </h3>
             <p>Sometimes code can cause errors. Try-except helps handle them gracefully!</p>
             
             <div class="code-example">
@@ -395,9 +395,9 @@ except IndexError:
     },
     {
         id: 12,
-        title: "File Handling 📁",
+        title: "File Handling ",
         content: `
-            <h3>Reading and Writing Files 📁</h3>
+            <h3>Reading and Writing Files </h3>
             <p>Python can read and write files on your computer!</p>
             
             <div class="code-example">
@@ -434,9 +434,9 @@ with open("my_file.txt", "r") as file:
     },
     {
         id: 13,
-        title: "Modules 📦",
+        title: "Modules ",
         content: `
-            <h3>Using Python Libraries (Modules) 📦</h3>
+            <h3>Using Python Libraries (Modules) </h3>
             <p>Modules are pre-written code you can import and use!</p>
             
             <div class="code-example">
@@ -473,9 +473,9 @@ print("Current time:", now)
     },
     {
         id: 14,
-        title: "Classes 🏗️",
+        title: "Classes ",
         content: `
-            <h3>Object-Oriented Programming with Classes 🏗️</h3>
+            <h3>Object-Oriented Programming with Classes </h3>
             <p>Classes are like blueprints for creating objects!</p>
             
             <div class="code-example">
@@ -514,9 +514,9 @@ my_dog.birthday()
     },
     {
         id: 15,
-        title: "Tuples & Sets 🔗",
+        title: "Tuples & Sets ",
         content: `
-            <h3>More Data Structures: Tuples and Sets 🔗</h3>
+            <h3>More Data Structures: Tuples and Sets </h3>
             <p>Tuples are like lists but can't be changed. Sets store unique items!</p>
             
             <div class="code-example">
@@ -555,9 +555,9 @@ print("Intersection:", set1 & set2)
     },
     {
         id: 16,
-        title: "List Comprehensions ⚡",
+        title: "List Comprehensions ",
         content: `
-            <h3>Quick List Creation with Comprehensions ⚡</h3>
+            <h3>Quick List Creation with Comprehensions </h3>
             <p>List comprehensions are a fast way to create lists!</p>
             
             <div class="code-example">
@@ -597,9 +597,9 @@ print("Upper names:", upper_names)
     },
     {
         id: 17,
-        title: "Lambda Functions 🚀",
+        title: "Lambda Functions ",
         content: `
-            <h3>Quick Functions with Lambda 🚀</h3>
+            <h3>Quick Functions with Lambda </h3>
             <p>Lambda functions are short, one-line functions!</p>
             
             <div class="code-example">
@@ -643,9 +643,9 @@ print("Squared:", squared)
     },
     {
         id: 18,
-        title: "Decorators 🎨",
+        title: "Decorators ",
         content: `
-            <h3>Function Decorators 🎨</h3>
+            <h3>Function Decorators </h3>
             <p>Decorators modify functions without changing their code!</p>
             
             <div class="code-example">
@@ -695,9 +695,9 @@ def say_hello():
     },
     {
         id: 19,
-        title: "Generators 🔄",
+        title: "Generators ",
         content: `
-            <h3>Memory-Efficient Iterators with Generators 🔄</h3>
+            <h3>Memory-Efficient Iterators with Generators </h3>
             <p>Generators create values one at a time, saving memory!</p>
             
             <div class="code-example">
@@ -748,9 +748,9 @@ for _ in range(5):
     },
     {
         id: 20,
-        title: "Context Managers 🛡️",
+        title: "Context Managers ",
         content: `
-            <h3>Safe Resource Management with Context Managers 🛡️</h3>
+            <h3>Safe Resource Management with Context Managers </h3>
             <p>Context managers automatically handle setup and cleanup!</p>
             
             <div class="code-example">
@@ -797,9 +797,9 @@ with open("input.txt", "r") as input_file, open("output.txt", "w") as output_fil
     },
     {
         id: 21,
-        title: "Mini Project: Calculator 🧮",
+        title: "Mini Project: Calculator ",
         content: `
-            <h3>Build a Simple Calculator! 🧮</h3>
+            <h3>Build a Simple Calculator! </h3>
             <p>Let's combine everything we've learned to build a calculator!</p>
             
             <div class="code-example">
@@ -851,9 +851,9 @@ print(calculator())
     },
     {
         id: 22,
-        title: "Mini Project: Quiz Game 🎮",
+        title: "Mini Project: Quiz Game ",
         content: `
-            <h3>Create an Interactive Quiz Game! 🎮</h3>
+            <h3>Create an Interactive Quiz Game! </h3>
             <p>Build a quiz game using dictionaries and loops!</p>
             
             <div class="code-example">
@@ -875,20 +875,20 @@ def quiz_game():
         user_answer = input("Your answer: ").strip()
         
         if user_answer.lower() == answer.lower():
-            print("Correct! ✅")
+            print("Correct! ")
             score += 1
         else:
-            print(f"Wrong! The answer was: {answer} ❌")
+            print(f"Wrong! The answer was: {answer} ")
     
     print(f"\\nGame Over! You got {score}/{total} correct!")
     
     percentage = (score / total) * 100
     if percentage >= 80:
-        print("Excellent! 🌟")
+        print("Excellent! ")
     elif percentage >= 60:
-        print("Good job! 👍")
+        print("Good job! ")
     else:
-        print("Keep practicing! 📚")
+        print("Keep practicing! ")
 
 # Run quiz
 quiz_game()
@@ -911,9 +911,9 @@ quiz_game()
     },
     {
         id: 23,
-        title: "Mini Project: To-Do List 📝",
+        title: "Mini Project: To-Do List ",
         content: `
-            <h3>Build a To-Do List Manager! 📝</h3>
+            <h3>Build a To-Do List Manager! </h3>
             <p>Create a program to manage your tasks!</p>
             
             <div class="code-example">
@@ -940,7 +940,7 @@ def todo_list():
             else:
                 print("\\nYour tasks:")
                 for i, item in enumerate(tasks, 1):
-                    status = "✅" if item["done"] else "⏳"
+                    status = "" if item["done"] else ""
                     print(f"{i}. {status} {item['task']}")
                     
         elif choice == "3":
@@ -985,9 +985,9 @@ todo_list()
     },
     {
         id: 24,
-        title: "Advanced: Web Scraping 🌐",
+        title: "Advanced: Web Scraping ",
         content: `
-            <h3>Extract Data from Websites! 🌐</h3>
+            <h3>Extract Data from Websites! </h3>
             <p>Learn to get information from the internet using Python!</p>
             
             <div class="code-example">
@@ -1033,9 +1033,9 @@ def scrape_weather():
     },
     {
         id: 25,
-        title: "Advanced: Data Analysis 📊",
+        title: "Advanced: Data Analysis ",
         content: `
-            <h3>Analyze Data with Python! 📊</h3>
+            <h3>Analyze Data with Python! </h3>
             <p>Learn to work with data using pandas and matplotlib!</p>
             
             <div class="code-example">
@@ -1215,6 +1215,7 @@ function loadLesson(lessonIndex) {
     // Load lesson content
     const lessonContent = document.getElementById('lesson-content');
     lessonContent.innerHTML = lesson.content;
+    renderPythonLessonVideos(lessonContent, lessonIndex);
     
     // Load exercise
     currentExercise = lesson.exercise;
@@ -1226,6 +1227,48 @@ function loadLesson(lessonIndex) {
     // Show code editor and exercise
     document.getElementById('code-section').style.display = 'block';
     document.getElementById('exercise-section').style.display = 'block';
+}
+
+function renderPythonLessonVideos(container, lessonIndex) {
+    const videoSets = [
+        [{ id: 'ix9cRaBkVe0', title: 'Hello World', start: 0 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Variables', start: 349 }, { id: 'ix9cRaBkVe0', title: 'Type Casting', start: 965 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Math Operations', start: 2275 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Input from the User', start: 1275 }],
+        [{ id: 'ix9cRaBkVe0', title: 'If Statements', start: 3106 }, { id: 'ix9cRaBkVe0', title: 'Logical Operators', start: 4438 }],
+        [{ id: 'ix9cRaBkVe0', title: 'While Loops', start: 6715 }, { id: 'ix9cRaBkVe0', title: 'For Loops', start: 7588 }, { id: 'ix9cRaBkVe0', title: 'Nested Loops', start: 8248 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Lists, Sets, and Tuples', start: 8583 }, { id: 'ix9cRaBkVe0', title: '2D Collections', start: 9921 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Functions', start: 13932 }, { id: 'ix9cRaBkVe0', title: 'Default Arguments', start: 14570 }, { id: 'ix9cRaBkVe0', title: 'Keyword Arguments', start: 14936 }, { id: 'ix9cRaBkVe0', title: 'Variable Scope', start: 18531 }],
+        [{ id: 'ix9cRaBkVe0', title: 'String Methods', start: 5223 }, { id: 'ix9cRaBkVe0', title: 'String Indexing', start: 5948 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Dictionaries', start: 11007 }, { id: 'tGa94wcoXiQ', title: 'Python Dictionary Methods', start: 86 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Try / Except', start: 29697 }],
+        [{ id: 'ix9cRaBkVe0', title: 'File Detection', start: 30046 }, { id: 'ix9cRaBkVe0', title: 'Writing Files', start: 30467 }, { id: 'ix9cRaBkVe0', title: 'Reading Files', start: 31293 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Python Modules', start: 18133 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Python Classes', start: 23552 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Introduction', start: 0 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Class Variables', start: 737 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Inheritance', start: 1233 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Polymorphism', start: 2131 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Static Methods', start: 5510 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Class Methods', start: 5866 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Magic Methods', start: 6271 }, { id: 'IbMDCwVm63M', title: 'Python OOP - Property', start: 7087 }],
+        [{ id: 'ix9cRaBkVe0', title: 'Lists, Sets, and Tuples', start: 8583 }]
+    ];
+    const videos = videoSets[lessonIndex] || [];
+    if (!container || videos.length === 0) return;
+
+    const section = document.createElement('section');
+    section.className = 'lesson-video-section';
+    section.innerHTML = '<div class="lesson-video-heading"><span>WATCH & LEARN</span><h3>Video lesson</h3></div>';
+    videos.forEach(video => {
+        const frame = document.createElement('iframe');
+        frame.src = video.id
+            ? `https://www.youtube-nocookie.com/embed/${video.id}?rel=0${video.start ? `&start=${video.start}` : ''}`
+            : `https://www.youtube-nocookie.com/embed/videoseries?list=${video.playlist}&rel=0`;
+        frame.title = video.title;
+        frame.loading = 'lazy';
+        frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        frame.allowFullscreen = true;
+        const card = document.createElement('div');
+        card.className = 'lesson-video-card';
+        card.innerHTML = `<strong>${video.title}</strong>`;
+        card.insertBefore(frame, card.firstChild);
+        section.appendChild(card);
+    });
+    container.appendChild(section);
 }
 
 // Load exercise
@@ -1411,7 +1454,7 @@ function sendAIMessage() {
     })
     .catch(error => {
         console.error('AI Chat Error:', error);
-        addAIMessage('Sorry! Something went wrong. 😅', 'ai');
+        addAIMessage('Sorry! Something went wrong. ', 'ai');
     })
     .finally(() => {
         sendButton.disabled = false;

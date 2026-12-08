@@ -6,22 +6,22 @@ let javaLessons = [
         id: 0,
         title: "Welcome to Java!",
         content: `
-            <h2>☕ Welcome to Java Programming!</h2>
+            <h2> Welcome to Java Programming!</h2>
             <p>Java is a powerful, object-oriented programming language used to build applications, games, and enterprise software.</p>
             
             <div class="lesson-features">
                 <div class="feature">
-                    <span class="feature-icon">🏗️</span>
+                    <span class="feature-icon"></span>
                     <h4>Object-Oriented</h4>
                     <p>Learn to build programs using classes and objects</p>
                 </div>
                 <div class="feature">
-                    <span class="feature-icon">🌍</span>
+                    <span class="feature-icon"></span>
                     <h4>Platform Independent</h4>
                     <p>Write once, run anywhere with Java Virtual Machine</p>
                 </div>
                 <div class="feature">
-                    <span class="feature-icon">🔒</span>
+                    <span class="feature-icon"></span>
                     <h4>Secure & Reliable</h4>
                     <p>Built-in security features and strong type checking</p>
                 </div>
@@ -33,7 +33,7 @@ let javaLessons = [
         id: 1,
         title: "Java Basics",
         content: `
-            <h2>📝 Your First Java Program</h2>
+            <h2> Your First Java Program</h2>
             <p>Every Java program starts with a class and a main method:</p>
             
             <div class="code-example">
@@ -71,7 +71,7 @@ let javaLessons = [
         id: 2,
         title: "Variables and Data Types",
         content: `
-            <h2>📊 Variables and Data Types</h2>
+            <h2> Variables and Data Types</h2>
             <p>Java is a strongly-typed language. Variables must be declared with their type:</p>
             
             <div class="code-example">
@@ -130,7 +130,7 @@ System.out.println("Price: $" + price);</code></pre>
         id: 3,
         title: "Operators and Expressions",
         content: `
-            <h2>🔢 Operators and Expressions</h2>
+            <h2> Operators and Expressions</h2>
             <p>Java provides various operators for mathematical and logical operations:</p>
             
             <div class="code-example">
@@ -194,7 +194,7 @@ System.out.println("Remainder: " + remainder);</code></pre>
         id: 4,
         title: "Control Flow",
         content: `
-            <h2>🔄 Control Flow Statements</h2>
+            <h2> Control Flow Statements</h2>
             <p>Control flow statements determine the order of execution:</p>
             
             <div class="code-example">
@@ -256,7 +256,7 @@ switch (day) {
         id: 5,
         title: "Loops",
         content: `
-            <h2>🔄 Loops and Iteration</h2>
+            <h2> Loops and Iteration</h2>
             <p>Loops allow you to execute code repeatedly:</p>
             
             <div class="code-example">
@@ -315,7 +315,7 @@ for (String fruit : fruits) {
         id: 6,
         title: "Arrays",
         content: `
-            <h2>📦 Arrays</h2>
+            <h2> Arrays</h2>
             <p>Arrays store multiple values of the same type:</p>
             
             <div class="code-example">
@@ -382,7 +382,7 @@ int[][] matrix = {
         id: 7,
         title: "Methods",
         content: `
-            <h2>🔧 Methods and Functions</h2>
+            <h2> Methods and Functions</h2>
             <p>Methods are reusable blocks of code:</p>
             
             <div class="code-example">
@@ -457,7 +457,7 @@ int[][] matrix = {
         id: 8,
         title: "Classes and Objects",
         content: `
-            <h2>🏗️ Classes and Objects</h2>
+            <h2> Classes and Objects</h2>
             <p>Java is object-oriented. Classes are blueprints for objects:</p>
             
             <div class="code-example">
@@ -562,19 +562,19 @@ public class Main {
         id: 9,
         title: "Final Project",
         content: `
-            <h2>🚀 Build a Java Application!</h2>
+            <h2> Build a Java Application!</h2>
             <p>Combine everything you've learned to create a complete Java program:</p>
             
             <div class="project-requirements">
                 <h4>Your application should include:</h4>
                 <ul>
-                    <li>✅ Multiple classes with proper structure</li>
-                    <li>✅ Variables, arrays, and control flow</li>
-                    <li>✅ Methods with parameters and return values</li>
-                    <li>✅ User input and output</li>
-                    <li>✅ Error handling and validation</li>
-                    <li>✅ Object-oriented design principles</li>
-                    <li>✅ Comments and documentation</li>
+                    <li> Multiple classes with proper structure</li>
+                    <li> Variables, arrays, and control flow</li>
+                    <li> Methods with parameters and return values</li>
+                    <li> User input and output</li>
+                    <li> Error handling and validation</li>
+                    <li> Object-oriented design principles</li>
+                    <li> Comments and documentation</li>
                 </ul>
             </div>
             
@@ -650,7 +650,7 @@ function normalizeJavaLessons() {
             id: n,
             title: `Java Practice Lab ${n}`,
             content: `
-                <h2>☕ Java Practice Lab ${n}</h2>
+                <h2> Java Practice Lab ${n}</h2>
                 <p>Apply Java fundamentals to build clean, reusable console programs.</p>
             `,
             exercise: null
@@ -687,7 +687,7 @@ function loadLessons() {
             <span class="lesson-number">${index + 1}</span>
             <span class="lesson-title">${lesson.title}</span>
             <span class="lesson-status ${completedLessons.has(index) ? 'completed' : ''}">
-                ${completedLessons.has(index) ? '✓' : ''}
+                ${completedLessons.has(index) ? '' : ''}
             </span>
         `;
         lessonItem.onclick = () => loadLesson(index);
@@ -710,12 +710,57 @@ function loadLesson(lessonIndex) {
     
     // Show lesson content
     document.getElementById('lesson-content').innerHTML = lesson.content;
+    renderJavaLessonVideos(document.getElementById('lesson-content'), lessonIndex);
     
     // Show exercise if available
     if (lesson.exercise) {
         loadExercise(lesson.exercise);
     } else {
         document.getElementById('exercise-section').style.display = 'none';
+    }
+
+    function renderJavaLessonVideos(container, lessonIndex) {
+        const videoSets = [
+            [{ id: 'A74TOX803D0', title: 'Introduction to Java Programming for Beginners' }],
+            [{ id: 'xk4_1vDrzzo', title: 'Java Full Course - Introduction', start: 0 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Variables', start: 1226 }, { id: 'xk4_1vDrzzo', title: 'Swap Variables', start: 1978 }, { id: 'xk4_1vDrzzo', title: 'User Input', start: 2202 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Expressions', start: 2680 }, { id: 'xk4_1vDrzzo', title: 'Math Class', start: 3301 }],
+            [{ id: 'xk4_1vDrzzo', title: 'If Statements', start: 3939 }, { id: 'xk4_1vDrzzo', title: 'Switch Statements', start: 4311 }, { id: 'xk4_1vDrzzo', title: 'Logical Operators', start: 4596 }],
+            [{ id: 'xk4_1vDrzzo', title: 'While Loops', start: 5073 }, { id: 'xk4_1vDrzzo', title: 'For Loops', start: 5293 }, { id: 'xk4_1vDrzzo', title: 'Nested Loops', start: 5543 }, { id: 'xk4_1vDrzzo', title: 'For-Each Loops', start: 8255 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Arrays', start: 5908 }, { id: 'xk4_1vDrzzo', title: '2D Arrays', start: 6294 }, { id: 'xk4_1vDrzzo', title: 'ArrayList', start: 7590 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Methods', start: 8480 }, { id: 'xk4_1vDrzzo', title: 'Overloaded Methods', start: 9144 }, { id: 'xk4_1vDrzzo', title: 'Printf', start: 9483 }, { id: 'xk4_1vDrzzo', title: 'Final Keyword', start: 10165 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Objects', start: 10284 }, { id: 'xk4_1vDrzzo', title: 'Constructors', start: 10896 }, { id: 'xk4_1vDrzzo', title: 'Scope', start: 11496 }, { id: 'xk4_1vDrzzo', title: 'Constructor Overloading', start: 11799 }, { id: 'xk4_1vDrzzo', title: 'toString', start: 12244 }, { id: 'xk4_1vDrzzo', title: 'Object Arrays', start: 12608 }, { id: 'xk4_1vDrzzo', title: 'Static', start: 13227 }, { id: 'xk4_1vDrzzo', title: 'Inheritance', start: 13690 }, { id: 'xk4_1vDrzzo', title: 'Overriding', start: 14025 }, { id: 'xk4_1vDrzzo', title: 'Encapsulation', start: 15579 }],
+            [{ id: 'vDGqXJNXQu0', title: 'Text-Based Java Menu Program' }, { id: 'OFFnIUMMeEk', title: 'Menu Program with Scanner and Switch' }],
+            [{ id: 'xk4_1vDrzzo', title: 'Java Strings', start: 6779 }, { id: 'xk4_1vDrzzo', title: 'Java Wrapper Classes', start: 7158 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Java Exceptions', start: 17713 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Java Strings', start: 6779 }, { id: 'xk4_1vDrzzo', title: 'Java Wrapper Classes', start: 7158 }],
+            [{ id: 'xk4_1vDrzzo', title: 'Java Exceptions', start: 17713 }],
+            [{ id: 'A74TOX803D0', title: 'Java Object-Oriented Programming', start: 12518 }]
+        ];
+        const videos = videoSets[lessonIndex] || [];
+        if (!container || videos.length === 0) return;
+
+        const section = document.createElement('section');
+        section.className = 'lesson-video-section';
+        section.innerHTML = '<div class="lesson-video-heading"><span>WATCH & LEARN</span><h3>Video lesson</h3></div>';
+
+        videos.forEach(video => {
+            const frame = document.createElement('iframe');
+            const start = video.start ? `&start=${video.start}` : '';
+            frame.src = video.id
+                ? `https://www.youtube-nocookie.com/embed/${video.id}?rel=0${start}`
+                : `https://www.youtube-nocookie.com/embed/videoseries?list=${video.playlist}&rel=0`;
+            frame.title = video.title;
+            frame.loading = 'lazy';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allowFullscreen = true;
+            const card = document.createElement('div');
+            card.className = 'lesson-video-card';
+            card.innerHTML = `<strong>${video.title}</strong>`;
+            card.insertBefore(frame, card.firstChild);
+            section.appendChild(card);
+        });
+        container.appendChild(section);
     }
     
     setupCodeEditor();
@@ -798,17 +843,17 @@ function checkAnswer() {
     const solution = lesson.exercise.solution.toLowerCase();
     
     if (userCode.includes(solution)) {
-        showMessage('✅ Correct! Great job!', 'success');
+        showMessage(' Correct! Great job!', 'success');
         completeLesson(currentLesson);
     } else {
-        showMessage('❌ Try again. Check your code carefully.', 'error');
+        showMessage(' Try again. Check your code carefully.', 'error');
     }
 }
 
 function showHint() {
     const lesson = javaLessons[currentLesson];
     if (lesson.exercise && lesson.exercise.hint) {
-        showMessage(`💡 Hint: ${lesson.exercise.hint}`, 'hint');
+        showMessage(` Hint: ${lesson.exercise.hint}`, 'hint');
     }
 }
 
@@ -882,7 +927,7 @@ function addAIMessage(sender, message) {
 
 function generateAIResponse(userMessage) {
     const responses = {
-        'hello': 'Hi there! I\'m your Java tutor! ☕ Ready to learn object-oriented programming?',
+        'hello': 'Hi there! I\'m your Java tutor!  Ready to learn object-oriented programming?',
         'help': 'I can help you with Java syntax, classes, methods, arrays, and more! What would you like to learn?',
         'class': 'Classes are blueprints for objects. They contain fields (data) and methods (behavior).',
         'method': 'Methods are functions that belong to a class. They can take parameters and return values.',
@@ -906,5 +951,5 @@ function generateAIResponse(userMessage) {
         }
     }
     
-    return 'Great question! Java is a powerful object-oriented language. Try asking about classes, methods, variables, arrays, or OOP concepts! ☕';
+    return 'Great question! Java is a powerful object-oriented language. Try asking about classes, methods, variables, arrays, or OOP concepts! ';
 }

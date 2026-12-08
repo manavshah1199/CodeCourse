@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Manav Shah | CodeSpark</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="about.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav-shell" aria-label="Primary navigation">
+      <a class="brand" href="codecourse.html" aria-label="CodeSpark home">
+        <span class="brand-mark">C</span>
+        <span><strong>CodeSpark</strong><small>Learning Studio</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">Menu</button>
+      <div class="nav-menu" id="nav-menu">
+        <a href="codecourse.html#courses">Courses</a>
+        <a href="codecourse.html#ai-tutor">AI Tutor</a>
+        <a href="codecourse.html#gallery">Projects</a>
+        <a href="about.html" aria-current="page">About</a>
+        <span id="auth-section">
+          <span id="user-info" class="user-info" style="display: none;">
+            <span class="avatar" id="user-avatar">U</span>
+            <span id="user-name"></span>
+            <button onclick="logout()" class="logout-btn">Log out</button>
+          </span>
+          <a href="login.html" id="login-link" class="login-link">Sign in</a>
+        </span>
+      </div>
+    </nav>
+  </header>
+
+  <main class="about-main">
+    <section class="about-hero">
+      <div class="about-heading">
+        <span class="eyebrow">FOUNDER STORY</span>
+        <h1>Meet <em>Manav Shah</em></h1>
+      </div>
+
+      <div class="about-grid">
+        <aside class="profile-column">
+          <div class="profile-photo-wrap">
+            <img src="assets/manav-shah.png" alt="Portrait of Manav Shah">
+          </div>
+          <div class="profile-card">
+            <h2>Manav Shah</h2>
+            <p>Founder &amp; Lead Facilitator</p>
+            <strong>Seniors Bridge to AI</strong>
+            <div class="profile-facts">
+              <span>Senior in high school</span>
+              <span>17 years old</span>
+              <span>New Jersey</span>
+            </div>
+          </div>
+        </aside>
+
+        <div class="about-story">
+          <span class="story-number">01</span>
+          <h2>Hi, I'm Manav Shah, a senior at Scotch Plains-Fanwood High School.</h2>
+          <p class="story-lede">
+            I build learning experiences that make coding and technology feel clear, practical, and possible.
+          </p>
+
+          <div class="story-copy">
+            <p>I started teaching kids to code as a Teen Tech Guru at my local library. A lot of them were curious but got lost in tutorials made for adults, so I started writing my own lessons, each one built for a specific age group. Those lessons turned into the coding camp I lead now, and then into this site. About 45 students have used Code-JS-4U so far.</p>
+            <p>The courses go in the order I'd want to learn them myself. Scratch comes first, so you get how logic works without worrying about typos. Then Python, Java, and HTML, where you write real code and build things that work.</p>
+          </div>
+
+          <div class="impact-list">
+            <article>
+              <span class="impact-dot"></span>
+              <div>
+                <h3>Raider Robotics</h3>
+                <p>Lead Programmer for my school's FTC team.</p>
+              </div>
+            </article>
+            <article>
+              <span class="impact-dot warm"></span>
+              <div>
+                <h3>OpenBots</h3>
+                <p>Automation intern for two summers.</p>
+              </div>
+            </article>
+            <article>
+              <span class="impact-dot"></span>
+              <div>
+                <h3>Seniors Bridge to AI</h3>
+                <p>Free program that has taught more than 1,000 seniors how to use technology safely.</p>
+              </div>
+            </article>
+          </div>
+
+          <p class="closing-copy">I learned most of what I know by building things, breaking them, and fixing them. That's how these courses are set up too.</p>
+
+          <div class="about-actions">
+            <a class="primary-action" href="codecourse.html#courses">Explore CodeSpark <span>→</span></a>
+            <a class="text-action" href="codecourse.html#ai-tutor">Ask the AI tutor</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="codecourse.html">
+      <span class="brand-mark">C</span>
+      <strong>CodeSpark</strong>
+    </a>
+    <p>Learn thoughtfully. Build confidently.</p>
+  </footer>
+</body>
+</html>

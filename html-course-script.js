@@ -6,22 +6,22 @@ let htmlLessons = [
         id: 0,
         title: "Welcome to HTML!",
         content: `
-            <h2>🌐 Welcome to HTML Web Development!</h2>
+            <h2> Welcome to HTML Web Development!</h2>
             <p>HTML (HyperText Markup Language) is the foundation of every website. Let's learn how to create beautiful web pages!</p>
             
             <div class="lesson-features">
                 <div class="feature">
-                    <span class="feature-icon">📝</span>
+                    <span class="feature-icon"></span>
                     <h4>Structure</h4>
                     <p>Learn to organize content with proper HTML tags</p>
                 </div>
                 <div class="feature">
-                    <span class="feature-icon">🎨</span>
+                    <span class="feature-icon"></span>
                     <h4>Design</h4>
                     <p>Create visually appealing layouts and styles</p>
                 </div>
                 <div class="feature">
-                    <span class="feature-icon">🔗</span>
+                    <span class="feature-icon"></span>
                     <h4>Connect</h4>
                     <p>Link pages together and add interactive elements</p>
                 </div>
@@ -33,7 +33,7 @@ let htmlLessons = [
         id: 1,
         title: "HTML Basics",
         content: `
-            <h2>📝 HTML Document Structure</h2>
+            <h2> HTML Document Structure</h2>
             <p>Every HTML document has a basic structure with these essential elements:</p>
             
             <div class="code-example">
@@ -81,7 +81,7 @@ let htmlLessons = [
         id: 2,
         title: "Text Elements",
         content: `
-            <h2>📄 Text Formatting Elements</h2>
+            <h2> Text Formatting Elements</h2>
             <p>HTML provides many ways to format and structure text content:</p>
             
             <div class="code-example">
@@ -126,7 +126,7 @@ let htmlLessons = [
         id: 3,
         title: "Lists",
         content: `
-            <h2>📋 Creating Lists</h2>
+            <h2> Creating Lists</h2>
             <p>HTML offers three types of lists to organize information:</p>
             
             <div class="code-example">
@@ -181,7 +181,7 @@ let htmlLessons = [
         id: 4,
         title: "Links and Images",
         content: `
-            <h2>🔗 Links and Images</h2>
+            <h2> Links and Images</h2>
             <p>Learn how to connect pages and add visual content:</p>
             
             <div class="code-example">
@@ -231,7 +231,7 @@ let htmlLessons = [
         id: 5,
         title: "Forms",
         content: `
-            <h2>📝 HTML Forms</h2>
+            <h2> HTML Forms</h2>
             <p>Forms allow users to input data and interact with your website:</p>
             
             <div class="code-example">
@@ -283,7 +283,7 @@ let htmlLessons = [
         id: 6,
         title: "Tables",
         content: `
-            <h2>📊 HTML Tables</h2>
+            <h2> HTML Tables</h2>
             <p>Tables are perfect for displaying structured data:</p>
             
             <div class="code-example">
@@ -344,7 +344,7 @@ let htmlLessons = [
         id: 7,
         title: "Semantic HTML",
         content: `
-            <h2>🎯 Semantic HTML Elements</h2>
+            <h2> Semantic HTML Elements</h2>
             <p>Semantic elements give meaning to your HTML structure:</p>
             
             <div class="code-example">
@@ -409,7 +409,7 @@ let htmlLessons = [
         id: 8,
         title: "CSS Integration",
         content: `
-            <h2>🎨 Connecting HTML with CSS</h2>
+            <h2> Connecting HTML with CSS</h2>
             <p>Learn how to style your HTML with CSS:</p>
             
             <div class="code-example">
@@ -472,19 +472,19 @@ let htmlLessons = [
         id: 9,
         title: "Final Project",
         content: `
-            <h2>🚀 Build Your First Website!</h2>
+            <h2> Build Your First Website!</h2>
             <p>Combine everything you've learned to create a complete website:</p>
             
             <div class="project-requirements">
                 <h4>Your website should include:</h4>
                 <ul>
-                    <li>✅ Proper HTML structure with semantic elements</li>
-                    <li>✅ Navigation menu with links</li>
-                    <li>✅ Multiple pages (Home, About, Contact)</li>
-                    <li>✅ Images and formatted text</li>
-                    <li>✅ Contact form</li>
-                    <li>✅ Basic CSS styling</li>
-                    <li>✅ Responsive design considerations</li>
+                    <li> Proper HTML structure with semantic elements</li>
+                    <li> Navigation menu with links</li>
+                    <li> Multiple pages (Home, About, Contact)</li>
+                    <li> Images and formatted text</li>
+                    <li> Contact form</li>
+                    <li> Basic CSS styling</li>
+                    <li> Responsive design considerations</li>
                 </ul>
             </div>
             
@@ -566,7 +566,7 @@ function normalizeHtmlLessons() {
             id: nextLesson,
             title: `HTML Practice Studio ${nextLesson}`,
             content: `
-                <h2>🧪 HTML Practice Studio ${nextLesson}</h2>
+                <h2> HTML Practice Studio ${nextLesson}</h2>
                 <p>Practice combining headings, lists, links, media, and semantic layout in one clean page.</p>
                 <div class="concept-box">
                     <h4>Focus Skills</h4>
@@ -611,7 +611,7 @@ function loadLessons() {
             <span class="lesson-number">${index + 1}</span>
             <span class="lesson-title">${lesson.title}</span>
             <span class="lesson-status ${completedLessons.has(index) ? 'completed' : ''}">
-                ${completedLessons.has(index) ? '✓' : ''}
+                ${completedLessons.has(index) ? '' : ''}
             </span>
         `;
         lessonItem.onclick = () => loadLesson(index);
@@ -634,12 +634,55 @@ function loadLesson(lessonIndex) {
     
     // Show lesson content
     document.getElementById('lesson-content').innerHTML = lesson.content;
+    renderHtmlLessonVideos(document.getElementById('lesson-content'), lessonIndex);
     
     // Show exercise if available
     if (lesson.exercise) {
         loadExercise(lesson.exercise);
     } else {
         document.getElementById('exercise-section').style.display = 'none';
+    }
+
+    function renderHtmlLessonVideos(container, lessonIndex) {
+        const videoSets = [
+            [{ id: 'kUMe1FH4CHE', title: 'HTML Course Introduction', start: 0 }],
+            [{ id: 'kUMe1FH4CHE', title: 'Getting Started with HTML', start: 55 }, { id: 'kUMe1FH4CHE', title: 'The HTML Head Element', start: 1213 }],
+            [{ id: 'kUMe1FH4CHE', title: 'HTML Text Basics', start: 1742 }],
+            [{ id: 'kUMe1FH4CHE', title: 'HTML List Types', start: 2985 }],
+            [{ id: 'kUMe1FH4CHE', title: 'HTML Links', start: 3595 }, { id: 'kUMe1FH4CHE', title: 'HTML Images', start: 5438 }],
+            [{ id: 'kUMe1FH4CHE', title: 'HTML Forms and Inputs', start: 9642 }],
+            [{ id: 'kUMe1FH4CHE', title: 'HTML Tables', start: 8693 }],
+            [{ id: 'kUMe1FH4CHE', title: 'Semantic HTML', start: 7258 }],
+            [{ id: 'YGSHzBkcPYU', title: 'How to Add CSS to HTML' }, { id: '7rrUVevoECg', title: 'CSS Full Course: Getting Started' }],
+            [{ id: 'kUMe1FH4CHE', title: 'HTML Bonus Project', start: 12316 }],
+            [{ playlist: 'PL0Zuz27SZ-6OlAwitnFUubtE93DO-l0vu', title: 'HTML Practice Studio' }],
+            [{ playlist: 'PL0Zuz27SZ-6OlAwitnFUubtE93DO-l0vu', title: 'HTML Practice Studio' }],
+            [{ playlist: 'PL0Zuz27SZ-6OlAwitnFUubtE93DO-l0vu', title: 'HTML Practice Studio' }],
+            [{ playlist: 'PL0Zuz27SZ-6OlAwitnFUubtE93DO-l0vu', title: 'HTML Practice Studio' }],
+            [{ playlist: 'PL0Zuz27SZ-6OlAwitnFUubtE93DO-l0vu', title: 'HTML Practice Studio' }]
+        ];
+        const videos = videoSets[lessonIndex] || [];
+        if (!container || videos.length === 0) return;
+
+        const section = document.createElement('section');
+        section.className = 'lesson-video-section';
+        section.innerHTML = '<div class="lesson-video-heading"><span>WATCH & LEARN</span><h3>Video lesson</h3></div>';
+        videos.forEach(video => {
+            const frame = document.createElement('iframe');
+            frame.src = video.id
+                ? `https://www.youtube-nocookie.com/embed/${video.id}?rel=0${video.start ? `&start=${video.start}` : ''}`
+                : `https://www.youtube-nocookie.com/embed/videoseries?list=${video.playlist}&rel=0`;
+            frame.title = video.title;
+            frame.loading = 'lazy';
+            frame.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+            frame.allowFullscreen = true;
+            const card = document.createElement('div');
+            card.className = 'lesson-video-card';
+            card.innerHTML = `<strong>${video.title}</strong>`;
+            card.insertBefore(frame, card.firstChild);
+            section.appendChild(card);
+        });
+        container.appendChild(section);
     }
     
     // Show web workspace for coding lessons
@@ -709,17 +752,17 @@ function checkAnswer() {
     const solution = lesson.exercise.solution.toLowerCase();
     
     if (userCode.includes(solution)) {
-        showMessage('✅ Correct! Great job!', 'success');
+        showMessage(' Correct! Great job!', 'success');
         completeLesson(currentLesson);
     } else {
-        showMessage('❌ Try again. Check your code carefully.', 'error');
+        showMessage(' Try again. Check your code carefully.', 'error');
     }
 }
 
 function showHint() {
     const lesson = htmlLessons[currentLesson];
     if (lesson.exercise && lesson.exercise.hint) {
-        showMessage(`💡 Hint: ${lesson.exercise.hint}`, 'hint');
+        showMessage(` Hint: ${lesson.exercise.hint}`, 'hint');
     }
 }
 
@@ -793,7 +836,7 @@ function addAIMessage(sender, message) {
 
 function generateAIResponse(userMessage) {
     const responses = {
-        'hello': 'Hi there! I\'m your HTML tutor! 🌐 Ready to learn web development?',
+        'hello': 'Hi there! I\'m your HTML tutor!  Ready to learn web development?',
         'help': 'I can help you with HTML tags, structure, forms, tables, and more! What would you like to learn?',
         'tags': 'HTML tags are the building blocks of web pages. Common ones include &lt;h1&gt;, &lt;p&gt;, &lt;div&gt;, &lt;a&gt;, and &lt;img&gt;.',
         'form': 'Forms use &lt;form&gt;, &lt;input&gt;, &lt;label&gt;, and &lt;button&gt; elements. They collect user data!',
@@ -813,5 +856,5 @@ function generateAIResponse(userMessage) {
         }
     }
     
-    return 'Great question! HTML is the foundation of web development. Try asking about specific tags, forms, tables, or semantic elements! 🌐';
+    return 'Great question! HTML is the foundation of web development. Try asking about specific tags, forms, tables, or semantic elements! ';
 }

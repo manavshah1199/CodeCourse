@@ -13,22 +13,22 @@ users = {}
 tokens = {}  # Store active tokens
 
 DEFAULT_TUTOR_RESPONSES = [
-    "Python is fun! 🐍 Try: print('Hello World!')",
-    "Variables store data! 📦 Example: name = 'Alex'",
-    "Loops repeat actions! 🔄 Try: for i in range(3): print(i)",
-    "If statements help decide! 🤔 Example: if score > 10: print('Nice!')",
-    "Functions reuse code! 🧩 Example: def greet(): print('Hi!')"
+    "Python is fun!  Try: print('Hello World!')",
+    "Variables store data!  Example: name = 'Alex'",
+    "Loops repeat actions!  Try: for i in range(3): print(i)",
+    "If statements help decide!  Example: if score > 10: print('Nice!')",
+    "Functions reuse code!  Example: def greet(): print('Hi!')"
 ]
 
 KEYWORD_RESPONSES = {
-    "python": "Python is fun! 🐍 Start with: print('Hello World!')",
-    "java": "Java uses classes! ☕ Example: System.out.println(\"Hi!\");",
-    "html": "HTML builds pages! 🧱 Example: <h1>Hello!</h1>",
-    "css": "CSS styles pages! 🎨 Example: h1 { color: blue; }",
-    "loop": "Loops repeat code! 🔄 Try: for i in range(3): print(i)",
-    "variable": "Variables store data! 📦 Try: age = 12",
-    "function": "Functions reuse code! 🧩 Try: def greet(): print('Hi!')",
-    "if": "If statements decide! 🤔 Try: if score > 10: print('Nice!')",
+    "python": "Python is fun!  Start with: print('Hello World!')",
+    "java": "Java uses classes!  Example: System.out.println(\"Hi!\");",
+    "html": "HTML builds pages!  Example: <h1>Hello!</h1>",
+    "css": "CSS styles pages!  Example: h1 { color: blue; }",
+    "loop": "Loops repeat code!  Try: for i in range(3): print(i)",
+    "variable": "Variables store data!  Try: age = 12",
+    "function": "Functions reuse code!  Try: def greet(): print('Hi!')",
+    "if": "If statements decide!  Try: if score > 10: print('Nice!')",
 }
 
 # Authentication helper functions
@@ -193,7 +193,7 @@ def handle_ai_tutor():
         user_input = data.get('user_input', '').strip()
 
         if not user_input:
-            return jsonify({'reply': 'Please enter a message so I can help you! 😊'}), 400
+            return jsonify({'reply': 'Please enter a message so I can help you! '}), 400
 
         print(f"Processing tutor input: {user_input}")
 
@@ -212,7 +212,7 @@ def handle_ai_tutor():
 
     except Exception as e:
         print(f"Tutor error: {e}")
-        return jsonify({'reply': f'Sorry! Something went wrong. 😅 Error: {str(e)}'}), 500
+        return jsonify({'reply': f'Sorry! Something went wrong.  Error: {str(e)}'}), 500
 
 @app.route('/')
 def home():
