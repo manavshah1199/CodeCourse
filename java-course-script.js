@@ -843,10 +843,10 @@ function checkAnswer() {
     const solution = lesson.exercise.solution.toLowerCase();
     
     if (userCode.includes(solution)) {
-        showMessage(' Correct! Great job!', 'success');
+        showMessage('Correct!', 'success');
         completeLesson(currentLesson);
     } else {
-        showMessage(' Try again. Check your code carefully.', 'error');
+        showMessage('Not quite. Read through your code and try again.', 'error');
     }
 }
 
@@ -927,8 +927,8 @@ function addAIMessage(sender, message) {
 
 function generateAIResponse(userMessage) {
     const responses = {
-        'hello': 'Hi there! I\'m your Java tutor!  Ready to learn object-oriented programming?',
-        'help': 'I can help you with Java syntax, classes, methods, arrays, and more! What would you like to learn?',
+        'hello': 'Hey! What part of Java are you stuck on?',
+        'help': 'I can explain classes, methods, arrays, loops, and if statements. Ask about one of those.',
         'class': 'Classes are blueprints for objects. They contain fields (data) and methods (behavior).',
         'method': 'Methods are functions that belong to a class. They can take parameters and return values.',
         'variable': 'Variables store data. Java is strongly-typed, so you must declare the type.',
@@ -951,5 +951,5 @@ function generateAIResponse(userMessage) {
         }
     }
     
-    return 'Great question! Java is a powerful object-oriented language. Try asking about classes, methods, variables, arrays, or OOP concepts! ';
+    return "I'm not sure about that one. Try asking about classes, methods, variables, arrays, or loops.";
 }

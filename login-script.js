@@ -118,7 +118,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         const data = await response.json();
         
         if (response.ok) {
-            showMessage('Login successful! Redirecting...', 'success');
+            showMessage('Logged in. Taking you back...', 'success');
             // Store user data in localStorage
             localStorage.setItem('user', JSON.stringify(data.user));
             localStorage.setItem('token', data.token);
@@ -132,7 +132,7 @@ document.getElementById('loginForm').addEventListener('submit', async function(e
         }
     } catch (error) {
         console.error('Login error:', error);
-        showMessage('Connection error. Please try again.', 'error');
+        showMessage("Couldn't connect to the server. Try again.", 'error');
     } finally {
         setLoading(submitBtn, false);
     }
@@ -196,7 +196,7 @@ document.getElementById('signupForm').addEventListener('submit', async function(
         const data = await response.json();
         
         if (response.ok) {
-            showMessage('Account created successfully! Please log in.', 'success');
+            showMessage('Account created. You can log in now.', 'success');
             // Switch to login form
             setTimeout(() => {
                 showLogin();
@@ -208,7 +208,7 @@ document.getElementById('signupForm').addEventListener('submit', async function(
         }
     } catch (error) {
         console.error('Signup error:', error);
-        showMessage('Connection error. Please try again.', 'error');
+        showMessage("Couldn't connect to the server. Try again.", 'error');
     } finally {
         setLoading(submitBtn, false);
     }
@@ -243,7 +243,7 @@ document.getElementById('forgotForm').addEventListener('submit', async function(
         const data = await response.json();
         
         if (response.ok) {
-            showMessage('Password reset email sent! Check your inbox.', 'success');
+            showMessage('If that email has an account, a reset link is on its way.', 'success');
             // Switch back to login form after 2 seconds
             setTimeout(() => {
                 showLogin();
@@ -254,7 +254,7 @@ document.getElementById('forgotForm').addEventListener('submit', async function(
         }
     } catch (error) {
         console.error('Forgot password error:', error);
-        showMessage('Connection error. Please try again.', 'error');
+        showMessage("Couldn't connect to the server. Try again.", 'error');
     } finally {
         setLoading(submitBtn, false);
     }

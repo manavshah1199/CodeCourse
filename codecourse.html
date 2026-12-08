@@ -3,22 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CodeSpark | Learn to build</title>
+  <title>Code-JS-4U | Free coding courses for kids and teens</title>
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
 </head>
 <body>
   <header class="site-header">
     <nav class="nav-shell" aria-label="Primary navigation">
-      <a class="brand" href="codecourse.html" aria-label="CodeSpark home">
+      <a class="brand" href="codecourse.html" aria-label="Code-JS-4U home">
         <span class="brand-mark">C</span>
-        <span><strong>CodeSpark</strong><small>Learning Studio</small></span>
+        <span><strong>Code-JS-4U</strong><small>Coding courses</small></span>
       </a>
       <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-label="Toggle menu">Menu</button>
       <div class="nav-menu" id="nav-menu">
         <a href="#courses">Courses</a>
         <a href="#ai-tutor">AI Tutor</a>
-        <a href="#gallery">Projects</a>
         <a href="about.html">About</a>
         <span id="auth-section">
           <span id="user-info" class="user-info" style="display: none;">
@@ -35,11 +34,11 @@
   <main>
     <section class="hero" id="top">
       <div class="hero-copy">
-        <span class="eyebrow">LEARN BY BUILDING</span>
-        <h1>Turn curiosity into <em>working code.</em></h1>
-        <p>Clear lessons, hands-on projects, and an AI tutor that helps you understand the “why” behind every line.</p>
+        <span class="eyebrow">FREE CODING LESSONS</span>
+        <h1>Learn to code by <em>writing code.</em></h1>
+        <p>Short lessons, practice problems you can run right in the browser, and a tutor you can ask when you get stuck.</p>
         <div class="hero-actions">
-          <button class="primary-action" onclick="startLearning()">Explore courses <span>→</span></button>
+          <button class="primary-action" onclick="startLearning()">See the courses <span>→</span></button>
           <a class="text-action" href="#ai-tutor">Ask the tutor</a>
         </div>
       </div>
@@ -58,36 +57,36 @@
 
     <section class="courses-section" id="courses">
       <div class="section-heading">
-        <div><span class="eyebrow">COURSE TRACKS</span><h2>Choose your next skill</h2></div>
-        <p>Start from the basics and progress through guided, practical challenges.</p>
+        <div><span class="eyebrow">COURSES</span><h2>Pick a course</h2></div>
+        <p>Every course has 15 lessons. If you've never coded before, start with Blocks.</p>
       </div>
       <div class="course-list">
         <article class="course course-python" id="python">
           <div class="course-number">01</div>
           <span class="course-language">PYTHON</span>
           <h3>Python Fundamentals</h3>
-          <p>Learn logic, variables, loops, and functions through approachable projects.</p>
+          <p>Variables, if statements, loops, and functions. A good first typed language.</p>
           <a href="python-course.html" class="course-link">Start course <span>→</span></a>
         </article>
         <article class="course course-java" id="java">
           <div class="course-number">02</div>
           <span class="course-language">JAVA</span>
-          <h3>Java Development</h3>
-          <p>Build strong foundations in object-oriented design and application logic.</p>
+          <h3>Java Basics</h3>
+          <p>Classes, objects, and methods. Useful if you're taking AP Computer Science.</p>
           <a href="java-course.html" class="course-link">Start course <span>→</span></a>
         </article>
         <article class="course course-html" id="html">
           <div class="course-number">03</div>
           <span class="course-language">WEB</span>
           <h3>HTML & the Web</h3>
-          <p>Create accessible, structured pages and understand how websites work.</p>
+          <p>Build your own web page and see how sites are put together.</p>
           <a href="html-course.html" class="course-link">Start course <span>→</span></a>
         </article>
         <article class="course course-scratch" id="scratch">
           <div class="course-number">04</div>
           <span class="course-language">BLOCKS</span>
-          <h3>Visual Programming</h3>
-          <p>Use colorful blocks to explore sequencing, loops, events, and games.</p>
+          <h3>Scratch &amp; Blocks</h3>
+          <p>Drag blocks together to make animations and simple games. No typing needed.</p>
           <a href="scratch-course.html" class="course-link">Start course <span>→</span></a>
         </article>
       </div>
@@ -95,14 +94,14 @@
 
     <section class="tutor-section" id="ai-tutor">
       <div class="tutor-copy">
-        <span class="eyebrow">AI LEARNING PARTNER</span>
-        <h2>Questions are part of the process.</h2>
-        <p>Get clear explanations whenever a concept gets confusing.</p>
+        <span class="eyebrow">TUTOR</span>
+        <h2>Stuck on something?</h2>
+        <p>Type a question about loops, variables, functions, or anything else from the lessons.</p>
       </div>
       <div class="chat-card">
-        <div class="chat-header"><span class="tutor-status"></span><strong>CodeSpark Tutor</strong><small>Online</small></div>
+        <div class="chat-header"><span class="tutor-status"></span><strong>Code-JS-4U Tutor</strong><small>Online</small></div>
         <div id="chat-log" class="chat-log" aria-live="polite">
-          <div class="message ai-message"><div class="message-content"><strong>AI Tutor</strong><p>Hi! What would you like to learn or build today?</p></div></div>
+          <div class="message ai-message"><div class="message-content"><strong>AI Tutor</strong><p>Hey! What are you working on?</p></div></div>
         </div>
         <div class="chat-input">
           <input type="text" id="user-input" placeholder="Ask a coding question..." aria-label="Ask a coding question">
@@ -110,19 +109,11 @@
         </div>
       </div>
     </section>
-
-    <section class="gallery-section" id="gallery">
-      <div class="section-heading">
-        <div><span class="eyebrow">STUDENT WORK</span><h2>Built with CodeSpark</h2></div>
-        <p>A few ideas from learners turning skills into finished projects.</p>
-      </div>
-      <div id="project-gallery" class="project-gallery"></div>
-    </section>
   </main>
 
   <footer>
-    <a class="brand footer-brand" href="#top"><span class="brand-mark">C</span><strong>CodeSpark</strong></a>
-    <p>Learn thoughtfully. Build confidently.</p>
+    <a class="brand footer-brand" href="#top"><span class="brand-mark">C</span><strong>Code-JS-4U</strong></a>
+    <p>Made by Manav Shah in New Jersey.</p>
   </footer>
 </body>
 </html>

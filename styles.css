@@ -125,7 +125,7 @@ main { overflow: hidden; }
 .terminal small { margin-bottom: 7px; color: #75867b; font-size: 9px; letter-spacing: .12em; }
 .terminal strong { color: #edf7f0; font-family: monospace; font-size: 12px; }
 
-.courses-section, .gallery-section {
+.courses-section {
   max-width: 1400px;
   margin: auto;
   padding: 78px 38px 90px;
@@ -184,12 +184,6 @@ main { overflow: hidden; }
 .message-content strong { display: block; margin-bottom: 3px; font-size: 11px; }
 .message-content p { line-height: 1.5; }
 
-.project-gallery { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
-.project-card { min-height: 260px; border: 1px solid var(--line); border-radius: 16px; padding: 18px; background: white; }
-.project-icon { height: 150px; display: grid; place-items: center; border-radius: 11px; background: #edf3ef; font-size: 48px; }
-.project-card h3 { margin-top: 14px; font-family: Georgia, serif; font-size: 18px; }
-.project-card p { margin-top: 5px; color: var(--muted); font-size: 12px; }
-.project-meta { display: flex; justify-content: space-between; margin-top: 12px; color: #7b867e; font-size: 11px; }
 .language { color: var(--green); font-weight: 800; }
 
 footer { min-height: 110px; display: flex; align-items: center; justify-content: space-between; padding: 20px max(38px, calc((100vw - 1324px)/2)); border-top: 1px solid var(--line); }
@@ -199,7 +193,7 @@ footer p { color: var(--muted); font-size: 13px; }
 @media (max-width: 980px) {
   .hero { grid-template-columns: 1fr; gap: 40px; padding-top: 60px; }
   .hero-visual { min-height: 360px; }
-  .course-list, .project-gallery { grid-template-columns: repeat(2, 1fr); }
+  .course-list { grid-template-columns: repeat(2, 1fr); }
   .tutor-section { grid-template-columns: 1fr; }
 }
 @media (max-width: 720px) {
@@ -216,10 +210,10 @@ footer p { color: var(--muted); font-size: 13px; }
   .hero-actions { align-items: flex-start; flex-direction: column; gap: 16px; }
   .hero-visual { min-height: 300px; }
   .editor-window { width: 90%; }
-  .courses-section, .gallery-section { padding: 54px 16px 60px; }
+  .courses-section { padding: 54px 16px 60px; }
   .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
   .section-heading h2 { font-size: 34px; }
-  .course-list, .project-gallery { grid-template-columns: 1fr; }
+  .course-list { grid-template-columns: 1fr; }
   .tutor-section { gap: 35px; padding: 50px 16px; }
   .tutor-copy h2 { font-size: 38px; }
   .chat-card { height: 400px; }

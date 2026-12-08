@@ -752,10 +752,10 @@ function checkAnswer() {
     const solution = lesson.exercise.solution.toLowerCase();
     
     if (userCode.includes(solution)) {
-        showMessage(' Correct! Great job!', 'success');
+        showMessage('Correct!', 'success');
         completeLesson(currentLesson);
     } else {
-        showMessage(' Try again. Check your code carefully.', 'error');
+        showMessage('Not quite. Read through your code and try again.', 'error');
     }
 }
 
@@ -836,16 +836,16 @@ function addAIMessage(sender, message) {
 
 function generateAIResponse(userMessage) {
     const responses = {
-        'hello': 'Hi there! I\'m your HTML tutor!  Ready to learn web development?',
-        'help': 'I can help you with HTML tags, structure, forms, tables, and more! What would you like to learn?',
-        'tags': 'HTML tags are the building blocks of web pages. Common ones include &lt;h1&gt;, &lt;p&gt;, &lt;div&gt;, &lt;a&gt;, and &lt;img&gt;.',
-        'form': 'Forms use &lt;form&gt;, &lt;input&gt;, &lt;label&gt;, and &lt;button&gt; elements. They collect user data!',
-        'css': 'CSS makes HTML beautiful! You can add it with &lt;style&gt; tags or link external files.',
-        'table': 'Tables use &lt;table&gt;, &lt;tr&gt;, &lt;th&gt;, and &lt;td&gt; elements to display data in rows and columns.',
-        'link': 'Links use the &lt;a&gt; tag with href attribute: &lt;a href="url"&gt;text&lt;/a&gt;',
-        'image': 'Images use &lt;img src="file.jpg" alt="description"&gt;. Always include alt text for accessibility!',
-        'semantic': 'Semantic HTML uses meaningful tags like &lt;header&gt;, &lt;nav&gt;, &lt;main&gt;, &lt;article&gt;, and &lt;footer&gt;.',
-        'structure': 'Every HTML page needs &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt;, and &lt;body&gt; elements.'
+        'hello': 'Hey! What part of HTML are you stuck on?',
+        'help': 'I can explain tags, page structure, links, images, forms, and tables. Ask about one of those.',
+        'tags': 'Tags tell the browser what each part of the page is. Common ones are <h1>, <p>, <div>, <a>, and <img>.',
+        'form': 'Forms use <form>, <input>, <label>, and <button>. They let people type in info and send it.',
+        'css': 'CSS controls how the page looks. Put it in a <style> tag or link a separate .css file.',
+        'table': 'Tables use <table>, <tr> for rows, <th> for headers, and <td> for cells.',
+        'link': 'Links use the <a> tag: <a href="url">text</a>',
+        'image': 'Images use <img src="file.jpg" alt="description">. The alt text is read aloud by screen readers, so always add it.',
+        'semantic': 'Semantic tags like <header>, <nav>, <main>, <article>, and <footer> describe what each section is for.',
+        'structure': 'Every page needs <!DOCTYPE html>, <html>, <head>, and <body>.'
     };
     
     const lowerMessage = userMessage.toLowerCase();
@@ -856,5 +856,5 @@ function generateAIResponse(userMessage) {
         }
     }
     
-    return 'Great question! HTML is the foundation of web development. Try asking about specific tags, forms, tables, or semantic elements! ';
+    return "I'm not sure about that one. Try asking about a specific tag, forms, tables, links, or images.";
 }

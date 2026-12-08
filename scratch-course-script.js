@@ -584,14 +584,14 @@ function checkAnswer() {
     const hasRequiredBlocks = correctBlocks.every(block => userBlocks.includes(block));
     
     if (hasRequiredBlocks) {
-        showMessage(' Great job! You completed the exercise!', 'success');
+        showMessage('You got it!', 'success');
         if (!completedLessons.includes(scratchLessons[currentLesson].id)) {
             completedLessons.push(scratchLessons[currentLesson].id);
             updateProgress();
             loadLessons();
         }
     } else {
-        showMessage(' Try again! Make sure you have all the required blocks.', 'error');
+        showMessage('Not quite. Check that you used all the blocks the exercise asks for.', 'error');
     }
 }
 
@@ -688,11 +688,11 @@ function addAIMessage(message, sender) {
 
 function generateAIResponse(userMessage) {
     const responses = {
-        'hello': 'Hi there!  I\'m your Scratch/Blocks AI Tutor! How can I help you with visual programming today?',
-        'help': 'I can help you with:\n• Understanding different block types\n• Building scripts and programs\n• Creating games and animations\n• Troubleshooting your code\n\nWhat would you like to learn about?',
+        'hello': 'Hey! What are you trying to build?',
+        'help': 'Ask me about the block colors, moving a sprite, loops, or making a game.',
         'blocks': 'Scratch blocks are organized by color:\n•  Blue = Motion blocks (move, turn)\n•  Yellow = Control blocks (repeat, wait)\n•  Purple = Looks blocks (say, change color)\n•  Green = Sound blocks (play sound)\n\nTry dragging some blocks to the script area!',
         'move': 'Motion blocks control how your sprite moves:\n• "move 10 steps" - moves forward\n• "turn 15 degrees" - rotates\n• "go to x: 0 y: 0" - jumps to position\n\nTry combining move and turn blocks!',
-        'control': 'Control blocks manage program flow:\n• "when flag clicked" - starts the program\n• "repeat 10" - loops actions\n• "wait 1 seconds" - pauses\n\nControl blocks are like the conductor of your program!',
+        'control': 'Control blocks manage program flow:\n• "when flag clicked" - starts the program\n• "repeat 10" - loops actions\n• "wait 1 seconds" - pauses',
         'game': 'To create a game in Scratch:\n1. Start with "when flag clicked"\n2. Add "repeat" for game loop\n3. Include motion blocks for movement\n4. Add looks blocks for effects\n5. Include sound blocks for audio\n\nTry building the dancing cat project!'
     };
     
@@ -704,7 +704,7 @@ function generateAIResponse(userMessage) {
         }
     }
     
-    return 'That\'s a great question!  I\'m here to help you learn Scratch/Blocks programming. Try asking about blocks, motion, control, or how to create games!';
+    return "I'm not sure about that one. Try asking about blocks, motion, control, or making a game.";
 }
 
 function checkAuthStatus() {

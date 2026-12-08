@@ -337,7 +337,7 @@ print("Name:", person["name"])
 print("Age:", person["age"])
 
 # Add new key-value pair
-person["school"] = "CodeSpark Academy"
+person["school"] = "Code-JS-4U"
 print("Updated person:", person)
 
 # Loop through dictionary
@@ -1341,7 +1341,7 @@ function simulatePythonExecution(code) {
         }
     }
     
-    return output || 'Code executed successfully!';
+    return output || '(Your code ran but didn\'t print anything.)';
 }
 
 // Reset code editor
@@ -1359,7 +1359,7 @@ function checkAnswer() {
     
     // Simple answer checking
     if (userCode.includes(solution.split('\n')[0]) || userCode.includes('print(')) {
-        showPythonMessage('Great job! Your answer looks correct.', 'success');
+        showPythonMessage('Nice, that looks right.', 'success');
         completeLesson();
     } else {
         showPythonMessage('Not quite right. Try again or get a hint.', 'error');
@@ -1458,7 +1458,7 @@ function sendAIMessage() {
     })
     .catch(error => {
         console.error('AI Chat Error:', error);
-        addAIMessage('Sorry! Something went wrong. ', 'ai');
+        addAIMessage("Couldn't reach the tutor. Try again in a minute.", 'ai');
     })
     .finally(() => {
         sendButton.disabled = false;

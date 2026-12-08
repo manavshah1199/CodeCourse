@@ -13,22 +13,18 @@ users = {}
 tokens = {}  # Store active tokens
 
 DEFAULT_TUTOR_RESPONSES = [
-    "Python is fun!  Try: print('Hello World!')",
-    "Variables store data!  Example: name = 'Alex'",
-    "Loops repeat actions!  Try: for i in range(3): print(i)",
-    "If statements help decide!  Example: if score > 10: print('Nice!')",
-    "Functions reuse code!  Example: def greet(): print('Hi!')"
+    "I'm not sure about that one. Try asking about Python, Java, HTML, CSS, loops, variables, functions, or if statements."
 ]
 
 KEYWORD_RESPONSES = {
-    "python": "Python is fun!  Start with: print('Hello World!')",
-    "java": "Java uses classes!  Example: System.out.println(\"Hi!\");",
-    "html": "HTML builds pages!  Example: <h1>Hello!</h1>",
-    "css": "CSS styles pages!  Example: h1 { color: blue; }",
-    "loop": "Loops repeat code!  Try: for i in range(3): print(i)",
-    "variable": "Variables store data!  Try: age = 12",
-    "function": "Functions reuse code!  Try: def greet(): print('Hi!')",
-    "if": "If statements decide!  Try: if score > 10: print('Nice!')",
+    "python": "Start with one line: print('Hello World!'). Run it, then change the text.",
+    "java": "In Java, all code lives inside a class. To print, use System.out.println(\"Hi\");",
+    "html": "HTML is made of tags. For a big heading, try <h1>Hello</h1>.",
+    "css": "CSS changes how a page looks. For example, h1 { color: blue; } turns headings blue.",
+    "loop": "A loop runs the same code more than once. Try: for i in range(3): print(i)",
+    "variable": "A variable is a name that holds a value. Try: age = 12, then print(age).",
+    "function": "A function is a block of code you can run by name. Try: def greet(): print('Hi')",
+    "if": "An if statement only runs its code when something is true. Try: if score > 10: print('Nice')",
 }
 
 # Authentication helper functions
@@ -225,5 +221,5 @@ def serve_page(filename):
     return jsonify({'message': 'Not found'}), 404
 
 if __name__ == '__main__':
-    print("Starting CodeSpark AI Tutor Backend...")
+    print("Starting Code-JS-4U server...")
     app.run(host='0.0.0.0', port=5000, debug=True)

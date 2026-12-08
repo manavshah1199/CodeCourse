@@ -53,44 +53,9 @@ function logout() {
     window.location.href = 'login.html';
 }
 
-// Sample project gallery data
-
-
-const projects = [
-  {
-    title: "Snake Game",
-    description: "Classic snake game built with Python and Pygame",
-    author: "Alex Chen",
-    language: "Python",
-    image: ""
-  },
-  {
-    title: "Weather App",
-    description: "Real-time weather application with beautiful UI",
-    author: "Sarah Kim",
-    language: "JavaScript",
-    image: ""
-  },
-  {
-    title: "Calculator",
-    description: "Advanced calculator with scientific functions",
-    author: "Mike Johnson",
-    language: "Java",
-    image: ""
-  },
-  {
-    title: "Portfolio Website",
-    description: "Responsive personal portfolio with animations",
-    author: "Emma Davis",
-    language: "HTML/CSS",
-    image: ""
-  }
-];
-
 // Initialize the application
 document.addEventListener('DOMContentLoaded', function() {
   checkAuthStatus(); // Check authentication status
-  loadProjectGallery();
   setupCourseInteractions();
   setupChatFunctionality();
   setupMenu();
@@ -111,27 +76,6 @@ function setupMenu() {
       menu.classList.remove('open');
       toggle.setAttribute('aria-expanded', 'false');
     });
-  });
-}
-
-// Load project gallery
-function loadProjectGallery() {
-  const gallery = document.getElementById('project-gallery');
-  if (!gallery) return;
-
-  projects.forEach(project => {
-    const projectCard = document.createElement('div');
-    projectCard.className = 'project-card';
-    projectCard.innerHTML = `
-      <div class="project-icon">${project.image}</div>
-      <h3>${project.title}</h3>
-      <p>${project.description}</p>
-      <div class="project-meta">
-        <span class="language">${project.language}</span>
-        <span class="author">by ${project.author}</span>
-      </div>
-    `;
-    gallery.appendChild(projectCard);
   });
 }
 
@@ -193,7 +137,7 @@ function sendMessage() {
   addMessageToChat('user', message);
   userInput.value = '';
 
-  //  Fetch real-time AI response from Autogen Python backend
+  // Ask the tutor endpoint on the server
   fetch(`${API_BASE}/ai-tutor`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -205,7 +149,7 @@ function sendMessage() {
     })
     .catch(err => {
       console.error(err);
-      addMessageToChat('ai', 'Oops! Something went wrong. Try again later.');
+      addMessageToChat('ai', "Couldn't reach the tutor. Try again in a minute.");
     });
 }
 
@@ -219,7 +163,7 @@ function addMessageToChat(sender, message) {
   const content = document.createElement('div');
   content.className = 'message-content';
   const label = document.createElement('strong');
-  label.textContent = sender === 'user' ? 'You' : 'AI Tutor';
+  label.textContent = sender === 'user' ? 'You' : 'Tutor';
   const text = document.createElement('p');
   text.textContent = message;
   content.append(label, text);
@@ -248,46 +192,6 @@ style.textContent = `
     background: #f0f0f0;
     color: #333;
     margin-right: 20%;
-  }
-  
-  .project-card {
-    background: rgba(255, 255, 255, 0.95);
-    padding: 1.5rem;
-    border-radius: 15px;
-    margin: 1rem;
-    text-align: center;
-    transition: transform 0.3s ease;
-    backdrop-filter: blur(10px);
-  }
-  
-  .project-card:hover {
-    transform: translateY(-3px);
-  }
-  
-  .project-icon {
-    font-size: 3rem;
-    margin-bottom: 1rem;
-  }
-  
-  .project-meta {
-    margin-top: 1rem;
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.9rem;
-    color: #666;
-  }
-  
-  .language {
-    background: #667eea;
-    color: white;
-    padding: 0.2rem 0.5rem;
-    border-radius: 15px;
-  }
-  
-  #project-gallery {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 1rem;
   }
 `;
 document.head.appendChild(style);
